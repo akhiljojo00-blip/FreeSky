@@ -1508,7 +1508,7 @@ handle("permissions", async (action) => {
     const { signal } = guard;
     try {
       if (!(await testFrame(signal)))
-        throw Error("Opensky couldn’t see the screen.");
+        throw Error("FreeSky couldn’t see the screen.");
       signal.throwIfAborted();
     } finally {
       checkingComputer = false;
@@ -2510,7 +2510,7 @@ function takeMedia(kind, arg) {
 // even if its settings allow it. Until the screen is released, take a new
 // picture each time instead. Never go around somebody's own choice there.
 const refused =
-  "Opensky couldn’t see the screen. Check screen capture in Windows Settings.";
+  "FreeSky couldn’t see the screen. Check screen capture in Windows Settings.";
 let stills = false;
 function releaseScreen() {
   stills = false;
@@ -2562,7 +2562,7 @@ function fromStream(kind, arg) {
     const id = ++requestId;
     // Don't say that it timed out. That would read like a lost connection.
     const timer = setTimeout(
-      () => requests.get(id)?.(null, "Opensky couldn’t see the screen."),
+      () => requests.get(id)?.(null, "FreeSky couldn’t see the screen."),
       25000,
     );
     requests.set(id, (value, error) => {

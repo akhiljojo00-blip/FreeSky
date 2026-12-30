@@ -729,7 +729,7 @@ document.onkeydown = (e) => {
 };
 const screenCancelled = Error("Cancelled");
 const refused =
-  "Opensky couldn’t see the screen. Check screen capture in Windows Settings.";
+  "FreeSky couldn’t see the screen. Check screen capture in Windows Settings.";
 function capture() {
   if (opening) return opening;
   if (display) return Promise.resolve();
@@ -744,7 +744,7 @@ function capture() {
         throw Error(
           prefs?.platform === "win32" && cause?.name === "NotReadableError"
             ? refused
-            : "Opensky couldn’t see the screen.",
+            : "FreeSky couldn’t see the screen.",
           { cause },
         );
       });

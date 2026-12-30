@@ -247,7 +247,7 @@ function trouble(message, { connection, platform, tr, original = message }) {
     },
     unseen: {
       title: "That didn’t work",
-      text: "Opensky couldn’t see the screen.",
+      text: "FreeSky couldn’t see the screen.",
       left: dismiss("OK"),
       right: retry,
     },

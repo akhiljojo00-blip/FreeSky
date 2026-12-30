@@ -1,8 +1,8 @@
 const korean = {
   "Paused · Open the app in Wayland mode to type.":
     "일시 정지 · 입력하려면 앱을 Wayland 모드로 여세요.",
-  "Opensky checks one picture of your screen on this computer, then discards it.":
-    "Opensky가 이 컴퓨터에서 화면을 한 번 캡처해 확인한 뒤 삭제합니다.",
+  "FreeSky checks one picture of your screen on this computer, then discards it.":
+    "FreeSky가 이 컴퓨터에서 화면을 한 번 캡처해 확인한 뒤 삭제합니다.",
   "Check screen": "화면 확인",
   "Replace text in “{name}”?": "“{name}”의 텍스트를 바꿀까요?",
   "Choose an option for “{name}”?": "“{name}”의 항목을 선택할까요?",
@@ -95,15 +95,15 @@ const korean = {
   "Needs to see the screen and answer quickly":
     "화면을 보고 빠르게 답할 수 있어야 합니다",
   "Connecting ChatGPT": "ChatGPT 연결 중",
-  "Opensky handles each of these for you.": "Opensky가 모두 알아서 처리합니다.",
+  "FreeSky handles each of these for you.": "FreeSky가 모두 알아서 처리합니다.",
   "{done} of {total} MB": "{done} / {total}MB",
   "{done} of {total} GB": "{done} / {total}GB",
   Added: "추가됨",
   "ChatGPT is ready": "ChatGPT가 준비되었습니다",
-  "Opensky keeps {model}. You can change it in Settings.":
-    "Opensky가 {model}을(를) 계속 사용합니다. 설정에서 바꿀 수 있습니다.",
-  "Opensky picked {model}. You can change it in Settings.":
-    "Opensky가 {model}을(를) 선택했습니다. 설정에서 바꿀 수 있습니다.",
+  "FreeSky keeps {model}. You can change it in Settings.":
+    "FreeSky가 {model}을(를) 계속 사용합니다. 설정에서 바꿀 수 있습니다.",
+  "FreeSky picked {model}. You can change it in Settings.":
+    "FreeSky가 {model}을(를) 선택했습니다. 설정에서 바꿀 수 있습니다.",
   "Enough memory": "메모리 충분",
   "Enough storage": "저장 공간 충분",
   "Good at questions and simple steps. ChatGPT does better at longer tasks.":
@@ -120,30 +120,30 @@ const korean = {
   Checking: "확인 중",
   "The download stopped. What’s here is kept. Check your internet connection, then carry on.":
     "다운로드가 중단되었습니다. 받은 내용은 보관됩니다. 인터넷 연결을 확인한 뒤 계속하세요.",
-  "Opensky couldn’t verify the server’s certificate. Check this computer’s clock, or ask whoever runs your network.":
+  "FreeSky couldn’t verify the server’s certificate. Check this computer’s clock, or ask whoever runs your network.":
     "다운로드 서버의 인증서를 확인할 수 없습니다. 이 컴퓨터의 날짜와 시간을 확인하거나 네트워크 관리자에게 문의하세요.",
   "Check again": "다시 확인",
   Resume: "이어받기",
-  "This needs the Opensky app for macOS or Windows. Connect Ollama or another server instead.":
-    "macOS 또는 Windows용 Opensky 앱이 필요합니다. 대신 Ollama나 다른 서버를 연결하세요.",
+  "This needs the FreeSky app for macOS or Windows. Connect Ollama or another server instead.":
+    "macOS 또는 Windows용 FreeSky 앱이 필요합니다. 대신 Ollama나 다른 서버를 연결하세요.",
   "This model needs more memory than {computer} has. ChatGPT or an API key works well here.":
     "이 모델에는 {computer}보다 많은 메모리가 필요합니다. ChatGPT나 API 키를 사용하면 잘 작동합니다.",
   "Paste a key": "키 붙여넣기",
   "Checking…": "확인 중…",
   "Not accepted": "승인되지 않음",
-  "Encrypted on {computer}. Only ever sent to {service}, never to Opensky.":
-    "{computer}에 암호화되어 저장됩니다. {service}(으)로만 전송되며 Opensky로는 전송되지 않습니다.",
+  "Encrypted on {computer}. Only ever sent to {service}, never to FreeSky.":
+    "{computer}에 암호화되어 저장됩니다. {service}(으)로만 전송되며 FreeSky로는 전송되지 않습니다.",
   "Encrypted on {computer}. Only ever sent to the service it belongs to.":
     "{computer}에 암호화되어 저장됩니다. 키를 발급한 서비스로만 전송됩니다.",
   "A few services use keys like this. Which one is yours from?":
     "이런 형식의 키를 쓰는 서비스가 여러 곳 있습니다. 어디에서 발급받으셨나요?",
-  "Opensky doesn’t recognize this key. It works with keys from":
-    "Opensky에서 인식할 수 없는 키입니다. 다음 서비스의 키를 지원합니다",
+  "FreeSky doesn’t recognize this key. It works with keys from":
+    "FreeSky에서 인식할 수 없는 키입니다. 다음 서비스의 키를 지원합니다",
   "Works with keys from these. Choose one to get a key.":
     "다음 서비스의 키를 지원합니다. 선택하면 키를 발급받을 수 있습니다.",
   "Paste your API key": "API 키를 붙여넣으세요",
-  "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.":
-    "Opensky가 발급처를 확인하고 모델을 추천합니다. 설정에서 더 많은 모델을 볼 수 있습니다.",
+  "FreeSky works out who it’s from and suggests a model. You’ll find more in Settings.":
+    "FreeSky가 발급처를 확인하고 모델을 추천합니다. 설정에서 더 많은 모델을 볼 수 있습니다.",
   "Server address": "서버 주소",
   "Enter a base URL like https://gateway.example.com/v1 without credentials, a query or a fragment.":
     "https://gateway.example.com/v1 같은 기본 주소를 입력하세요. 로그인 정보와 ? 또는 #으로 시작하는 부분은 제외하세요.",
@@ -172,10 +172,10 @@ const korean = {
     "응답이 없습니다. 서버가 켜져 있고 다른 컴퓨터의 연결을 허용하며 같은 네트워크에 있는지 확인하세요.",
   "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.":
     "Ollama, LM Studio, vLLM처럼 OpenAI API를 지원하는 서버라면 모두 사용할 수 있습니다.",
-  "Off. Opensky can explain and point, but can’t click.":
-    "꺼짐. Opensky가 설명하고 가리킬 수는 있지만 클릭할 수는 없습니다.",
-  "Off. Opensky can’t find things on your screen.":
-    "꺼짐. Opensky가 화면에서 항목을 찾을 수 없습니다.",
+  "Off. FreeSky can explain and point, but can’t click.":
+    "꺼짐. FreeSky가 설명하고 가리킬 수는 있지만 클릭할 수는 없습니다.",
+  "Off. FreeSky can’t find things on your screen.":
+    "꺼짐. FreeSky가 화면에서 항목을 찾을 수 없습니다.",
   "Continue for now": "일단 계속",
   "Open System Settings": "시스템 설정 열기",
   "Choose a screen": "화면 선택",
@@ -208,7 +208,7 @@ const korean = {
   "No AI yet.": "아직 AI가 없습니다.",
   "Screen access": "화면 접근",
   "Screen access is off.": "화면 접근이 꺼져 있습니다.",
-  "Opensky is ready": "Opensky가 준비되었습니다",
+  "FreeSky is ready": "FreeSky가 준비되었습니다",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "필요할 때 {keys}를 누르세요. 메뉴 막대와 Dock에도 있습니다.",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
@@ -216,7 +216,7 @@ const korean = {
   "Open it from the tray whenever you need it.": "필요할 때 트레이에서 여세요.",
   "Open it from the menu bar whenever you need it.":
     "필요할 때 메뉴 막대에서 여세요.",
-  "Start using Opensky": "Opensky 시작하기",
+  "Start using FreeSky": "FreeSky 시작하기",
   "Voice couldn’t start. You can skip this and type, then try again later.":
     "음성을 시작할 수 없습니다. 건너뛰고 입력한 뒤 나중에 다시 시도할 수 있습니다.",
   "Heard {words}. Now try {phrase}.":
@@ -268,9 +268,9 @@ const korean = {
   "Sign-in cancelled.": "로그인이 취소되었습니다.",
   "Turn on Voice first.": "먼저 음성을 켜세요.",
   "That setting couldn’t be changed.": "이 설정을 변경할 수 없습니다.",
-  "Opensky couldn’t see the screen.": "Opensky가 화면을 볼 수 없습니다.",
-  "Opensky couldn’t see the screen. Check screen capture in Windows Settings.":
-    "Opensky가 화면을 볼 수 없습니다. Windows 설정에서 화면 캡처를 확인하세요.",
+  "FreeSky couldn’t see the screen.": "FreeSky가 화면을 볼 수 없습니다.",
+  "FreeSky couldn’t see the screen. Check screen capture in Windows Settings.":
+    "FreeSky가 화면을 볼 수 없습니다. Windows 설정에서 화면 캡처를 확인하세요.",
   "Opensky can’t turn this language into text on this computer yet. Type instead, or choose another language.":
     "아직 이 컴퓨터에서 이 언어를 텍스트로 변환할 수 없습니다. 대신 입력하거나 다른 언어를 선택하세요.",
   "Your plan has no model that can see the screen yet.":
@@ -412,14 +412,14 @@ const korean = {
   "Tells you in plain words, and what to do next.":
     "쉬운 말로 설명하고 다음에 할 일을 알려 줍니다.",
   "You’re in control": "언제나 직접 제어합니다",
-  "Say or press Stop at any time to end what Opensky is doing.":
-    "언제든지 ‘중지’라고 말하거나 눌러 Opensky의 작업을 끝낼 수 있습니다.",
+  "Say or press Stop at any time to end what FreeSky is doing.":
+    "언제든지 ‘중지’라고 말하거나 눌러 FreeSky의 작업을 끝낼 수 있습니다.",
   "Some access is still off": "일부 권한이 아직 꺼져 있습니다",
   "You can turn it on now, or carry on and do it later.":
     "지금 켜거나 일단 계속하고 나중에 켤 수 있습니다.",
-  "Let Opensky help on screen": "Opensky가 화면에서 도울 수 있게 해 주세요",
-  "macOS asks you to allow two things. Drag Opensky into each list and you’re done.":
-    "macOS에서 두 가지를 허용해야 합니다. 각 목록에 Opensky를 끌어다 놓으면 끝입니다.",
+  "Let FreeSky help on screen": "FreeSky가 화면에서 도울 수 있게 해 주세요",
+  "macOS asks you to allow two things. Drag FreeSky into each list and you’re done.":
+    "macOS에서 두 가지를 허용해야 합니다. 각 목록에 FreeSky를 끌어다 놓으면 끝입니다.",
   "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.":
     "데스크톱에서 한 번 묻습니다. 화면을 선택하고 원격 상호작용을 켠 뒤 공유를 누르세요.",
   "This one happens on your real computer, and it’s easy to undo.":
@@ -429,13 +429,13 @@ const korean = {
   "How do I make text bigger?": "글자를 크게 하려면 어떻게 해?",
   "Ask how, and it shows you where to click.":
     "방법을 물으면 클릭할 곳을 보여 줍니다.",
-  "Click it yourself, or ask Opensky to do it.":
-    "직접 클릭하거나 Opensky에게 부탁하세요.",
+  "Click it yourself, or ask FreeSky to do it.":
+    "직접 클릭하거나 FreeSky에게 부탁하세요.",
   "Before it moves, sends or buys anything, it checks with you.":
     "무언가를 옮기거나 보내거나 구매하기 전에 먼저 확인합니다.",
   "That’s all it takes": "이게 전부입니다",
-  "Opensky always asks before a step like that.":
-    "Opensky는 이런 단계 전에 항상 확인합니다.",
+  "FreeSky always asks before a step like that.":
+    "FreeSky는 이런 단계 전에 항상 확인합니다.",
   "Menu bar": "메뉴 막대",
   Dock: "Dock",
   Tray: "트레이",
@@ -460,15 +460,15 @@ const korean = {
   "Recording, {now} of {total}": "녹화 중, {now} / {total}",
   Answer: "답변",
   Answering: "답변 중",
-  "Press + below the list, then choose Opensky. Finder shows where it is.":
-    "목록 아래의 +를 누르고 Opensky를 선택하세요. Finder에서 위치를 보여 줍니다.",
-  "Drag Opensky into the list": "Opensky를 목록으로 끌어다 놓으세요",
+  "Press + below the list, then choose FreeSky. Finder shows where it is.":
+    "목록 아래의 +를 누르고 FreeSky를 선택하세요. Finder에서 위치를 보여 줍니다.",
+  "Drag FreeSky into the list": "FreeSky를 목록으로 끌어다 놓으세요",
   "This turns on “Click and type”. Your Mac may ask for Touch ID.":
     "“클릭 및 입력”이 켜집니다. Mac에서 Touch ID를 요청할 수 있습니다.",
   "This turns on “See your screen”. If your Mac offers “Quit & Reopen”, choose it.":
     "“화면 보기”가 켜집니다. Mac에 “종료 후 다시 열기”가 나오면 선택하세요.",
   "Not now": "나중에",
-  "Add Opensky to the list": "Opensky를 목록에 추가",
+  "Add FreeSky to the list": "FreeSky를 목록에 추가",
   "A key is still held down. Press Ctrl, Shift and Alt once, then choose Carry on.":
     "키가 계속 눌려 있습니다. Ctrl, Shift, Alt를 한 번씩 누른 다음 계속하기를 선택하세요.",
   "Paused. You took over.": "일시 정지됨. 직접 조작하셨습니다.",
@@ -539,7 +539,7 @@ const korean = {
   "Everything is on": "모두 켜져 있습니다",
   Shortcut: "단축키",
   "Not set": "설정되지 않음",
-  "Show Opensky in": "Opensky 표시 위치",
+  "Show FreeSky in": "FreeSky 표시 위치",
   Both: "둘 다",
   "Open at login": "로그인할 때 열기",
   More: "더 보기",
@@ -578,8 +578,8 @@ const korean = {
     "새 AI가 작동할 때까지 현재 AI가 유지됩니다.",
   "Say it instead of typing": "입력하는 대신 말하세요",
   "You can still type": "계속 입력할 수 있습니다",
-  "Start listening when Opensky opens": "Opensky를 열 때 듣기 시작",
-  "Start with “Hey Opensky”": "“Hey Opensky”로 시작",
+  "Start listening when FreeSky opens": "FreeSky를 열 때 듣기 시작",
+  "Start with “Hey FreeSky”": "“Hey FreeSky”로 시작",
   "Say it to begin without touching anything": "손을 대지 않고 말로 시작합니다",
   "The microphone stays on. Only {computer} listens for it.":
     "마이크가 계속 켜져 있습니다. {computer}에서만 이 말을 듣습니다.",
@@ -612,7 +612,7 @@ const korean = {
   "Slower. You approve each step.": "더 느립니다. 단계마다 승인합니다.",
   Never: "안 함",
   "Never asks": "확인하지 않음",
-  "Opensky acts without checking with you.": "Opensky가 확인 없이 작업합니다.",
+  "FreeSky acts without checking with you.": "FreeSky가 확인 없이 작업합니다.",
   "A wrong click could send, buy or delete something. Stop still works at any time.":
     "잘못 클릭하면 전송, 구매 또는 삭제될 수 있습니다. 언제든지 중지할 수 있습니다.",
   "You can always say or press Stop.":
@@ -678,14 +678,14 @@ const korean = {
   "Look again only checks the result.": "다시 보기는 결과만 확인합니다.",
   "Scroll sent": "스크롤 명령 전송됨",
   "Testing…": "테스트 중…",
-  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Opensky.":
-    "이 데스크톱에서는 앱이 단축키를 설정할 수 없습니다. 키보드 설정에서 Opensky를 여는 단축키를 추가하세요.",
-  "Opens and hides Opensky from any app.":
-    "어떤 앱에서든 Opensky를 열고 숨깁니다.",
+  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens FreeSky.":
+    "이 데스크톱에서는 앱이 단축키를 설정할 수 없습니다. 키보드 설정에서 FreeSky를 여는 단축키를 추가하세요.",
+  "Opens and hides FreeSky from any app.":
+    "어떤 앱에서든 FreeSky를 열고 숨깁니다.",
   "What you can say": "말할 수 있는 명령",
   "Quick commands that skip your AI": "AI를 거치지 않는 빠른 명령",
   Instructions: "지침",
-  "How Opensky should work with you": "Opensky가 작업하는 방식",
+  "How FreeSky should work with you": "FreeSky가 작업하는 방식",
   "Pause when I move the mouse": "마우스를 움직이면 일시 정지",
   Easily: "민감하게",
   Less: "둔감하게",
@@ -736,21 +736,21 @@ const korean = {
   Back: "뒤로",
   "Step {now} of {total}": "{total}단계 중 {now}단계",
   "Your computer, by voice": "목소리로 쓰는 컴퓨터",
-  "Say what you want, or type it. Opensky sees your screen and does the clicking.":
-    "원하는 것을 말하거나 입력하세요. Opensky가 화면을 보고 대신 클릭합니다.",
-  "Set up Opensky": "Opensky 설정하기",
+  "Say what you want, or type it. FreeSky sees your screen and does the clicking.":
+    "원하는 것을 말하거나 입력하세요. FreeSky가 화면을 보고 대신 클릭합니다.",
+  "Set up FreeSky": "FreeSky 설정하기",
   "Voice needs one more step": "음성을 쓰려면 한 단계가 더 필요합니다",
-  "This copy of Opensky came without speech. You can add it with a short guide, or type for now.":
-    "이 Opensky에는 음성 기능이 들어 있지 않습니다. 짧은 안내를 따라 추가하거나 지금은 입력하세요.",
+  "This copy of FreeSky came without speech. You can add it with a short guide, or type for now.":
+    "이 FreeSky에는 음성 기능이 들어 있지 않습니다. 짧은 안내를 따라 추가하거나 지금은 입력하세요.",
   "Open the guide": "안내 열기",
   "Type for now": "지금은 입력하기",
   "The microphone is off": "마이크가 꺼져 있습니다",
   "Microphone is off": "마이크 꺼짐",
-  "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Opensky takes you straight to it.":
-    "잘못 누르셨나요? 쉽게 고칠 수 있습니다. macOS는 한 번만 묻기 때문에 이제 시스템 설정에서 켜야 합니다. Opensky가 바로 열어 드립니다.",
-  "Windows keeps the switch in Settings. Opensky takes you straight to it.":
-    "Windows에서는 설정에서 켤 수 있습니다. Opensky가 바로 열어 드립니다.",
-  "Let Opensky hear you": "Opensky가 들을 수 있게 해 주세요",
+  "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. FreeSky takes you straight to it.":
+    "잘못 누르셨나요? 쉽게 고칠 수 있습니다. macOS는 한 번만 묻기 때문에 이제 시스템 설정에서 켜야 합니다. FreeSky가 바로 열어 드립니다.",
+  "Windows keeps the switch in Settings. FreeSky takes you straight to it.":
+    "Windows에서는 설정에서 켤 수 있습니다. FreeSky가 바로 열어 드립니다.",
+  "Let FreeSky hear you": "FreeSky가 들을 수 있게 해 주세요",
   "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac.":
     "버튼을 누르고 Mac에서 물으면 ‘허용’을 선택하세요. 음성은 이 Mac에서 바로 텍스트로 변환됩니다.",
   "Press the button and start talking. Your speech turns into text right on this computer.":
@@ -1163,8 +1163,8 @@ const korean = {
 const simplifiedChinese = {
   "Paused · Open the app in Wayland mode to type.":
     "已暂停 · 请以 Wayland 模式打开应用以便输入。",
-  "Opensky checks one picture of your screen on this computer, then discards it.":
-    "Opensky 会在这台电脑上检查一张屏幕截图，然后将其删除。",
+  "FreeSky checks one picture of your screen on this computer, then discards it.":
+    "FreeSky 会在这台电脑上检查一张屏幕截图，然后将其删除。",
   "Check screen": "检查屏幕",
   "Replace text in “{name}”?": "替换“{name}”中的文字？",
   "Choose an option for “{name}”?": "为“{name}”选择选项？",
@@ -1232,15 +1232,15 @@ const simplifiedChinese = {
   "Pick the best model on your plan": "选择你套餐中最合适的模型",
   "Needs to see the screen and answer quickly": "需要能看屏幕并快速回答",
   "Connecting ChatGPT": "正在连接 ChatGPT",
-  "Opensky handles each of these for you.": "Opensky 会替你完成每一步。",
+  "FreeSky handles each of these for you.": "FreeSky 会替你完成每一步。",
   "{done} of {total} MB": "{done} / {total} MB",
   "{done} of {total} GB": "{done} / {total} GB",
   Added: "已添加",
   "ChatGPT is ready": "ChatGPT 已就绪",
-  "Opensky keeps {model}. You can change it in Settings.":
-    "Opensky 继续使用 {model}。你可以在设置中更改。",
-  "Opensky picked {model}. You can change it in Settings.":
-    "Opensky 选择了 {model}。你可以在设置中更改。",
+  "FreeSky keeps {model}. You can change it in Settings.":
+    "FreeSky 继续使用 {model}。你可以在设置中更改。",
+  "FreeSky picked {model}. You can change it in Settings.":
+    "FreeSky 选择了 {model}。你可以在设置中更改。",
   "Enough memory": "内存充足",
   "Enough storage": "存储空间充足",
   "Good at questions and simple steps. ChatGPT does better at longer tasks.":
@@ -1257,30 +1257,30 @@ const simplifiedChinese = {
   Checking: "正在检查",
   "The download stopped. What’s here is kept. Check your internet connection, then carry on.":
     "下载已停止。已下载的部分会保留。请检查网络连接，然后继续。",
-  "Opensky couldn’t verify the server’s certificate. Check this computer’s clock, or ask whoever runs your network.":
+  "FreeSky couldn’t verify the server’s certificate. Check this computer’s clock, or ask whoever runs your network.":
     "无法验证下载服务器的证书。请检查这台电脑的日期和时间，或联系网络管理员。",
   "Check again": "重新检查",
   Resume: "继续下载",
-  "This needs the Opensky app for macOS or Windows. Connect Ollama or another server instead.":
-    "这需要 macOS 或 Windows 版 Opensky 应用。你可以改为连接 Ollama 或其他服务器。",
+  "This needs the FreeSky app for macOS or Windows. Connect Ollama or another server instead.":
+    "这需要 macOS 或 Windows 版 FreeSky 应用。你可以改为连接 Ollama 或其他服务器。",
   "This model needs more memory than {computer} has. ChatGPT or an API key works well here.":
     "这个模型需要的内存超过了{computer}。使用 ChatGPT 或 API 密钥效果会很好。",
   "Paste a key": "粘贴密钥",
   "Checking…": "正在检查…",
   "Not accepted": "未被接受",
-  "Encrypted on {computer}. Only ever sent to {service}, never to Opensky.":
-    "在{computer}上加密保存。只会发送给 {service}，绝不会发送给 Opensky。",
+  "Encrypted on {computer}. Only ever sent to {service}, never to FreeSky.":
+    "在{computer}上加密保存。只会发送给 {service}，绝不会发送给 FreeSky。",
   "Encrypted on {computer}. Only ever sent to the service it belongs to.":
     "在{computer}上加密保存。只会发送给它所属的服务。",
   "A few services use keys like this. Which one is yours from?":
     "有几个服务使用这种密钥。你的来自哪一个？",
-  "Opensky doesn’t recognize this key. It works with keys from":
-    "Opensky 无法识别这个密钥。它支持以下服务的密钥",
+  "FreeSky doesn’t recognize this key. It works with keys from":
+    "FreeSky 无法识别这个密钥。它支持以下服务的密钥",
   "Works with keys from these. Choose one to get a key.":
     "支持以下服务的密钥。选择一个即可获取密钥。",
   "Paste your API key": "粘贴你的 API 密钥",
-  "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.":
-    "Opensky 会识别它的来源并推荐模型。设置中还有更多选择。",
+  "FreeSky works out who it’s from and suggests a model. You’ll find more in Settings.":
+    "FreeSky 会识别它的来源并推荐模型。设置中还有更多选择。",
   "Server address": "服务器地址",
   "Key, only if your server needs one": "密钥（仅当服务器需要时）",
   Connect: "连接",
@@ -1303,10 +1303,10 @@ const simplifiedChinese = {
     "那里没有响应。请检查服务器是否已开启、是否允许其他电脑连接，以及是否在同一网络中。",
   "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.":
     "任何支持 OpenAI API 的服务器都可以，例如 Ollama、LM Studio 或 vLLM。",
-  "Off. Opensky can explain and point, but can’t click.":
-    "已关闭。Opensky 可以讲解和指示，但无法点按。",
-  "Off. Opensky can’t find things on your screen.":
-    "已关闭。Opensky 无法在屏幕上查找内容。",
+  "Off. FreeSky can explain and point, but can’t click.":
+    "已关闭。FreeSky 可以讲解和指示，但无法点按。",
+  "Off. FreeSky can’t find things on your screen.":
+    "已关闭。FreeSky 无法在屏幕上查找内容。",
   "Continue for now": "暂时继续",
   "Open System Settings": "打开系统设置",
   "Choose a screen": "选择屏幕",
@@ -1337,14 +1337,14 @@ const simplifiedChinese = {
   "No AI yet.": "尚未选择 AI。",
   "Screen access": "屏幕权限",
   "Screen access is off.": "屏幕权限已关闭。",
-  "Opensky is ready": "Opensky 已准备就绪",
+  "FreeSky is ready": "FreeSky 已准备就绪",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "需要时按 {keys}。它也在菜单栏和程序坞中。",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
     "需要时按 {keys}。它也在托盘和任务栏中。",
   "Open it from the tray whenever you need it.": "需要时从托盘打开。",
   "Open it from the menu bar whenever you need it.": "需要时从菜单栏打开。",
-  "Start using Opensky": "开始使用 Opensky",
+  "Start using FreeSky": "开始使用 FreeSky",
   "Voice couldn’t start. You can skip this and type, then try again later.":
     "无法启动语音。你可以跳过并打字，稍后再试。",
   "Heard {words}. Now try {phrase}.": "听到了{words}。现在试试{phrase}。",
@@ -1390,9 +1390,9 @@ const simplifiedChinese = {
     "无法下载 ChatGPT 连接器。请检查网络连接。",
   "Turn on Voice first.": "请先打开语音。",
   "That setting couldn’t be changed.": "无法更改此设置。",
-  "Opensky couldn’t see the screen.": "Opensky 无法看到屏幕。",
-  "Opensky couldn’t see the screen. Check screen capture in Windows Settings.":
-    "Opensky 无法看到屏幕。请在 Windows 设置中检查屏幕捕获设置。",
+  "FreeSky couldn’t see the screen.": "FreeSky 无法看到屏幕。",
+  "FreeSky couldn’t see the screen. Check screen capture in Windows Settings.":
+    "FreeSky 无法看到屏幕。请在 Windows 设置中检查屏幕捕获设置。",
   "Opensky can’t turn this language into text on this computer yet. Type instead, or choose another language.":
     "Opensky 目前无法在这台电脑上将此语言转成文字。请改用打字，或选择其他语言。",
   "Your plan has no model that can see the screen yet.":
@@ -1529,14 +1529,14 @@ const simplifiedChinese = {
   "Tells you in plain words, and what to do next.":
     "用简单的话解释，并告诉你下一步。",
   "You’re in control": "一切由你掌控",
-  "Say or press Stop at any time to end what Opensky is doing.":
-    "随时说“停止”或按停止，即可结束 Opensky 的操作。",
+  "Say or press Stop at any time to end what FreeSky is doing.":
+    "随时说“停止”或按停止，即可结束 FreeSky 的操作。",
   "Some access is still off": "部分权限仍未打开",
   "You can turn it on now, or carry on and do it later.":
     "你可以现在打开，也可以继续，稍后再设置。",
-  "Let Opensky help on screen": "让 Opensky 在屏幕上协助你",
-  "macOS asks you to allow two things. Drag Opensky into each list and you’re done.":
-    "macOS 需要你允许两项权限。将 Opensky 拖入每个列表即可。",
+  "Let FreeSky help on screen": "让 FreeSky 在屏幕上协助你",
+  "macOS asks you to allow two things. Drag FreeSky into each list and you’re done.":
+    "macOS 需要你允许两项权限。将 FreeSky 拖入每个列表即可。",
   "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.":
     "桌面只会询问一次。选择屏幕，打开远程交互，然后按“共享”。",
   "This one happens on your real computer, and it’s easy to undo.":
@@ -1544,13 +1544,13 @@ const simplifiedChinese = {
   "Ask to switch it back whenever you like.": "随时可以让它切换回来。",
   "How do I make text bigger?": "怎么把文字放大？",
   "Ask how, and it shows you where to click.": "问它怎么做，它会告诉你点哪里。",
-  "Click it yourself, or ask Opensky to do it.":
-    "你可以自己点按，或让 Opensky 来做。",
+  "Click it yourself, or ask FreeSky to do it.":
+    "你可以自己点按，或让 FreeSky 来做。",
   "Before it moves, sends or buys anything, it checks with you.":
     "在移动、发送或购买任何内容之前，它会先询问你。",
   "That’s all it takes": "就这么简单",
-  "Opensky always asks before a step like that.":
-    "执行这类步骤前，Opensky 总会先询问。",
+  "FreeSky always asks before a step like that.":
+    "执行这类步骤前，FreeSky 总会先询问。",
   "Menu bar": "菜单栏",
   Dock: "程序坞",
   Tray: "托盘",
@@ -1574,15 +1574,15 @@ const simplifiedChinese = {
   "Recording, {now} of {total}": "正在录制，{now} / {total}",
   Answer: "回答",
   Answering: "正在回答",
-  "Press + below the list, then choose Opensky. Finder shows where it is.":
-    "点按列表下方的 +，然后选择 Opensky。访达会显示它的位置。",
-  "Drag Opensky into the list": "将 Opensky 拖到列表中",
+  "Press + below the list, then choose FreeSky. Finder shows where it is.":
+    "点按列表下方的 +，然后选择 FreeSky。访达会显示它的位置。",
+  "Drag FreeSky into the list": "将 FreeSky 拖到列表中",
   "This turns on “Click and type”. Your Mac may ask for Touch ID.":
     "这会打开“点按和输入”。Mac 可能会要求使用触控 ID。",
   "This turns on “See your screen”. If your Mac offers “Quit & Reopen”, choose it.":
     "这会打开“查看屏幕”。如果 Mac 显示“退出并重新打开”，请选择它。",
   "Not now": "暂时不要",
-  "Add Opensky to the list": "将 Opensky 添加到列表",
+  "Add FreeSky to the list": "将 FreeSky 添加到列表",
   "A key is still held down. Press Ctrl, Shift and Alt once, then choose Carry on.":
     "有按键仍处于按下状态。请依次按一下 Ctrl、Shift 和 Alt，然后选择“继续”。",
   "Paused. You took over.": "已暂停。你接管了操作。",
@@ -1647,7 +1647,7 @@ const simplifiedChinese = {
   "Everything is on": "全部已打开",
   Shortcut: "快捷键",
   "Not set": "未设置",
-  "Show Opensky in": "Opensky 显示在",
+  "Show FreeSky in": "FreeSky 显示在",
   Both: "两者",
   "Open at login": "登录时打开",
   More: "更多",
@@ -1682,8 +1682,8 @@ const simplifiedChinese = {
     "新 AI 可用之前，当前的 AI 会保持连接。",
   "Say it instead of typing": "用说话代替打字",
   "You can still type": "你仍可以打字",
-  "Start listening when Opensky opens": "打开 Opensky 时开始聆听",
-  "Start with “Hey Opensky”": "说“Hey Opensky”开始",
+  "Start listening when FreeSky opens": "打开 FreeSky 时开始聆听",
+  "Start with “Hey FreeSky”": "说“Hey FreeSky”开始",
   "Say it to begin without touching anything": "不用动手，说出来就能开始",
   "The microphone stays on. Only {computer} listens for it.":
     "麦克风会一直开着。只有{computer}在听这句话。",
@@ -1715,7 +1715,7 @@ const simplifiedChinese = {
   "Slower. You approve each step.": "较慢。每一步都由你批准。",
   Never: "从不",
   "Never asks": "从不询问",
-  "Opensky acts without checking with you.": "Opensky 会直接操作，不再询问。",
+  "FreeSky acts without checking with you.": "FreeSky 会直接操作，不再询问。",
   "A wrong click could send, buy or delete something. Stop still works at any time.":
     "误点可能会发送、购买或删除内容。你仍可随时停止。",
   "You can always say or press Stop.": "你随时可以说“停止”或按停止。",
@@ -1775,13 +1775,13 @@ const simplifiedChinese = {
   "Look again only checks the result.": "“再看一次”只会检查结果。",
   "Scroll sent": "已发送滚动命令",
   "Testing…": "正在测试…",
-  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Opensky.":
-    "你的桌面不允许应用设置快捷键。请在键盘设置中添加打开 Opensky 的快捷键。",
-  "Opens and hides Opensky from any app.": "在任何应用中打开或隐藏 Opensky。",
+  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens FreeSky.":
+    "你的桌面不允许应用设置快捷键。请在键盘设置中添加打开 FreeSky 的快捷键。",
+  "Opens and hides FreeSky from any app.": "在任何应用中打开或隐藏 FreeSky。",
   "What you can say": "你可以说什么",
   "Quick commands that skip your AI": "无需 AI 的快捷指令",
   Instructions: "指令",
-  "How Opensky should work with you": "Opensky 应如何配合你",
+  "How FreeSky should work with you": "FreeSky 应如何配合你",
   "Pause when I move the mouse": "移动鼠标时暂停",
   Easily: "灵敏",
   Less: "迟缓",
@@ -1831,21 +1831,21 @@ const simplifiedChinese = {
   Back: "返回",
   "Step {now} of {total}": "第 {now} 步，共 {total} 步",
   "Your computer, by voice": "用声音操作电脑",
-  "Say what you want, or type it. Opensky sees your screen and does the clicking.":
-    "说出或输入你的需求。Opensky 会查看屏幕并替你点按。",
-  "Set up Opensky": "设置 Opensky",
+  "Say what you want, or type it. FreeSky sees your screen and does the clicking.":
+    "说出或输入你的需求。FreeSky 会查看屏幕并替你点按。",
+  "Set up FreeSky": "设置 FreeSky",
   "Voice needs one more step": "语音还需要一步",
-  "This copy of Opensky came without speech. You can add it with a short guide, or type for now.":
-    "这份 Opensky 没有内置语音。你可以按简短指南添加，或者先用打字。",
+  "This copy of FreeSky came without speech. You can add it with a short guide, or type for now.":
+    "这份 FreeSky 没有内置语音。你可以按简短指南添加，或者先用打字。",
   "Open the guide": "打开指南",
   "Type for now": "先用打字",
   "The microphone is off": "麦克风已关闭",
   "Microphone is off": "麦克风已关闭",
-  "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Opensky takes you straight to it.":
-    "按错了？很容易解决。macOS 只询问一次，开关现在在“系统设置”中。Opensky 会直接带你过去。",
-  "Windows keeps the switch in Settings. Opensky takes you straight to it.":
-    "Windows 的开关在“设置”中。Opensky 会直接带你过去。",
-  "Let Opensky hear you": "让 Opensky 听到你",
+  "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. FreeSky takes you straight to it.":
+    "按错了？很容易解决。macOS 只询问一次，开关现在在“系统设置”中。FreeSky 会直接带你过去。",
+  "Windows keeps the switch in Settings. FreeSky takes you straight to it.":
+    "Windows 的开关在“设置”中。FreeSky 会直接带你过去。",
+  "Let FreeSky hear you": "让 FreeSky 听到你",
   "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac.":
     "按下按钮，当 Mac 询问时选择“允许”。你的语音会直接在这台 Mac 上转成文字。",
   "Press the button and start talking. Your speech turns into text right on this computer.":
@@ -2275,8 +2275,8 @@ const simplifiedChinese = {
 const traditionalChinese = {
   "Paused · Open the app in Wayland mode to type.":
     "已暫停 · 請以 Wayland 模式開啟應用程式以便輸入。",
-  "Opensky checks one picture of your screen on this computer, then discards it.":
-    "Opensky 會在這部電腦上檢查一張螢幕截圖，然後將其刪除。",
+  "FreeSky checks one picture of your screen on this computer, then discards it.":
+    "FreeSky 會在這部電腦上檢查一張螢幕截圖，然後將其刪除。",
   "Check screen": "檢查螢幕",
   "Replace text in “{name}”?": "取代「{name}」中的文字？",
   "Choose an option for “{name}”?": "為「{name}」選擇選項？",
@@ -2344,15 +2344,15 @@ const traditionalChinese = {
   "Pick the best model on your plan": "選擇你方案中最合適的模型",
   "Needs to see the screen and answer quickly": "需要能看螢幕並快速回答",
   "Connecting ChatGPT": "正在連接 ChatGPT",
-  "Opensky handles each of these for you.": "Opensky 會替你完成每一步。",
+  "FreeSky handles each of these for you.": "FreeSky 會替你完成每一步。",
   "{done} of {total} MB": "{done} / {total} MB",
   "{done} of {total} GB": "{done} / {total} GB",
   Added: "已加入",
   "ChatGPT is ready": "ChatGPT 已就緒",
-  "Opensky keeps {model}. You can change it in Settings.":
-    "Opensky 繼續使用 {model}。你可以在設定中更改。",
-  "Opensky picked {model}. You can change it in Settings.":
-    "Opensky 選擇了 {model}。你可以在設定中更改。",
+  "FreeSky keeps {model}. You can change it in Settings.":
+    "FreeSky 繼續使用 {model}。你可以在設定中更改。",
+  "FreeSky picked {model}. You can change it in Settings.":
+    "FreeSky 選擇了 {model}。你可以在設定中更改。",
   "Enough memory": "記憶體充足",
   "Enough storage": "儲存空間充足",
   "Good at questions and simple steps. ChatGPT does better at longer tasks.":
@@ -2369,30 +2369,30 @@ const traditionalChinese = {
   Checking: "正在檢查",
   "The download stopped. What’s here is kept. Check your internet connection, then carry on.":
     "下載已停止。已下載的部分會保留。請檢查網路連線，然後繼續。",
-  "Opensky couldn’t verify the server’s certificate. Check this computer’s clock, or ask whoever runs your network.":
+  "FreeSky couldn’t verify the server’s certificate. Check this computer’s clock, or ask whoever runs your network.":
     "無法驗證下載伺服器的憑證。請檢查這台電腦的日期和時間，或聯絡網路管理員。",
   "Check again": "重新檢查",
   Resume: "繼續下載",
-  "This needs the Opensky app for macOS or Windows. Connect Ollama or another server instead.":
-    "這需要 macOS 或 Windows 版 Opensky 應用程式。你可以改為連接 Ollama 或其他伺服器。",
+  "This needs the FreeSky app for macOS or Windows. Connect Ollama or another server instead.":
+    "這需要 macOS 或 Windows 版 FreeSky 應用程式。你可以改為連接 Ollama 或其他伺服器。",
   "This model needs more memory than {computer} has. ChatGPT or an API key works well here.":
     "{computer}的記憶體不足以執行這個模型。改用 ChatGPT 或 API 金鑰會更合適。",
   "Paste a key": "貼上金鑰",
   "Checking…": "正在檢查…",
   "Not accepted": "未獲接受",
-  "Encrypted on {computer}. Only ever sent to {service}, never to Opensky.":
-    "在{computer}上加密儲存。只會傳送給 {service}，絕不會傳送給 Opensky。",
+  "Encrypted on {computer}. Only ever sent to {service}, never to FreeSky.":
+    "在{computer}上加密儲存。只會傳送給 {service}，絕不會傳送給 FreeSky。",
   "Encrypted on {computer}. Only ever sent to the service it belongs to.":
     "在{computer}上加密儲存。只會傳送給它所屬的服務。",
   "A few services use keys like this. Which one is yours from?":
     "有幾個服務使用這種金鑰。你的來自哪一個？",
-  "Opensky doesn’t recognize this key. It works with keys from":
-    "Opensky 無法辨識這個金鑰。它支援以下服務的金鑰",
+  "FreeSky doesn’t recognize this key. It works with keys from":
+    "FreeSky 無法辨識這個金鑰。它支援以下服務的金鑰",
   "Works with keys from these. Choose one to get a key.":
     "支援以下服務的金鑰。選擇一個即可取得金鑰。",
   "Paste your API key": "貼上你的 API 金鑰",
-  "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.":
-    "Opensky 會辨識它的來源並建議模型。設定中還有更多選擇。",
+  "FreeSky works out who it’s from and suggests a model. You’ll find more in Settings.":
+    "FreeSky 會辨識它的來源並建議模型。設定中還有更多選擇。",
   "Server address": "伺服器位址",
   "Key, only if your server needs one": "金鑰（僅當伺服器需要時）",
   Connect: "連接",
@@ -2415,10 +2415,10 @@ const traditionalChinese = {
     "那裡沒有回應。請檢查伺服器是否已開啟、是否允許其他電腦連線，以及是否在同一網路中。",
   "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.":
     "任何支援 OpenAI API 的伺服器都可以，例如 Ollama、LM Studio 或 vLLM。",
-  "Off. Opensky can explain and point, but can’t click.":
-    "已關閉。Opensky 可以說明並指出位置，但無法點按。",
-  "Off. Opensky can’t find things on your screen.":
-    "已關閉。Opensky 無法在螢幕上尋找內容。",
+  "Off. FreeSky can explain and point, but can’t click.":
+    "已關閉。FreeSky 可以說明並指出位置，但無法點按。",
+  "Off. FreeSky can’t find things on your screen.":
+    "已關閉。FreeSky 無法在螢幕上尋找內容。",
   "Continue for now": "暫時繼續",
   "Open System Settings": "開啟系統設定",
   "Choose a screen": "選擇螢幕",
@@ -2449,14 +2449,14 @@ const traditionalChinese = {
   "No AI yet.": "尚未選擇 AI。",
   "Screen access": "螢幕權限",
   "Screen access is off.": "螢幕權限已關閉。",
-  "Opensky is ready": "Opensky 已準備就緒",
+  "FreeSky is ready": "FreeSky 已準備就緒",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "需要時按 {keys}。它也在選單列和 Dock 中。",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
     "需要時按 {keys}。它也在系統匣和工作列中。",
   "Open it from the tray whenever you need it.": "需要時從系統匣開啟。",
   "Open it from the menu bar whenever you need it.": "需要時從選單列開啟。",
-  "Start using Opensky": "開始使用 Opensky",
+  "Start using FreeSky": "開始使用 FreeSky",
   "Voice couldn’t start. You can skip this and type, then try again later.":
     "無法啟動語音。你可以略過並打字，稍後再試。",
   "Heard {words}. Now try {phrase}.": "聽到了{words}。現在試試{phrase}。",
@@ -2502,9 +2502,9 @@ const traditionalChinese = {
     "無法下載 ChatGPT 連接器。請檢查網路連線。",
   "Turn on Voice first.": "請先開啟語音。",
   "That setting couldn’t be changed.": "無法更改此設定。",
-  "Opensky couldn’t see the screen.": "Opensky 無法看到螢幕。",
-  "Opensky couldn’t see the screen. Check screen capture in Windows Settings.":
-    "Opensky 無法看到螢幕。請在 Windows 設定中檢查螢幕擷取設定。",
+  "FreeSky couldn’t see the screen.": "FreeSky 無法看到螢幕。",
+  "FreeSky couldn’t see the screen. Check screen capture in Windows Settings.":
+    "FreeSky 無法看到螢幕。請在 Windows 設定中檢查螢幕擷取設定。",
   "Opensky can’t turn this language into text on this computer yet. Type instead, or choose another language.":
     "Opensky 目前無法在這台電腦上將此語言轉成文字。請改用打字，或選擇其他語言。",
   "Your plan has no model that can see the screen yet.":
@@ -2641,14 +2641,14 @@ const traditionalChinese = {
   "Tells you in plain words, and what to do next.":
     "用簡單的話解釋，並告訴你下一步。",
   "You’re in control": "一切由你掌控",
-  "Say or press Stop at any time to end what Opensky is doing.":
-    "隨時說「停止」或按停止，即可結束 Opensky 的操作。",
+  "Say or press Stop at any time to end what FreeSky is doing.":
+    "隨時說「停止」或按停止，即可結束 FreeSky 的操作。",
   "Some access is still off": "部分權限仍未開啟",
   "You can turn it on now, or carry on and do it later.":
     "你可以現在開啟，也可以繼續，稍後再設定。",
-  "Let Opensky help on screen": "讓 Opensky 在螢幕上協助你",
-  "macOS asks you to allow two things. Drag Opensky into each list and you’re done.":
-    "macOS 需要你允許兩項權限。將 Opensky 拖入每個清單即可。",
+  "Let FreeSky help on screen": "讓 FreeSky 在螢幕上協助你",
+  "macOS asks you to allow two things. Drag FreeSky into each list and you’re done.":
+    "macOS 需要你允許兩項權限。將 FreeSky 拖入每個清單即可。",
   "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.":
     "桌面只會詢問一次。選擇螢幕，開啟遠端互動，然後按「分享」。",
   "This one happens on your real computer, and it’s easy to undo.":
@@ -2656,13 +2656,13 @@ const traditionalChinese = {
   "Ask to switch it back whenever you like.": "隨時可以讓它切換回來。",
   "How do I make text bigger?": "怎麼把文字放大？",
   "Ask how, and it shows you where to click.": "問它怎麼做，它會告訴你按哪裡。",
-  "Click it yourself, or ask Opensky to do it.":
-    "你可以自己點按，或讓 Opensky 來做。",
+  "Click it yourself, or ask FreeSky to do it.":
+    "你可以自己點按，或讓 FreeSky 來做。",
   "Before it moves, sends or buys anything, it checks with you.":
     "在移動、傳送或購買任何內容之前，它會先詢問你。",
   "That’s all it takes": "就這麼簡單",
-  "Opensky always asks before a step like that.":
-    "執行這類步驟前，Opensky 總會先詢問。",
+  "FreeSky always asks before a step like that.":
+    "執行這類步驟前，FreeSky 總會先詢問。",
   "Menu bar": "選單列",
   Dock: "Dock",
   Tray: "系統匣",
@@ -2686,15 +2686,15 @@ const traditionalChinese = {
   "Recording, {now} of {total}": "正在錄製，{now} / {total}",
   Answer: "回答",
   Answering: "正在回答",
-  "Press + below the list, then choose Opensky. Finder shows where it is.":
-    "按一下清單下方的 +，然後選擇 Opensky。Finder 會顯示它的位置。",
-  "Drag Opensky into the list": "將 Opensky 拖到清單中",
+  "Press + below the list, then choose FreeSky. Finder shows where it is.":
+    "按一下清單下方的 +，然後選擇 FreeSky。Finder 會顯示它的位置。",
+  "Drag FreeSky into the list": "將 FreeSky 拖到清單中",
   "This turns on “Click and type”. Your Mac may ask for Touch ID.":
     "這會開啟「點按與輸入」。Mac 可能會要求使用 Touch ID。",
   "This turns on “See your screen”. If your Mac offers “Quit & Reopen”, choose it.":
     "這會開啟「查看螢幕」。如果 Mac 顯示「結束並重新打開」，請選擇它。",
   "Not now": "暫時不要",
-  "Add Opensky to the list": "將 Opensky 加入清單",
+  "Add FreeSky to the list": "將 FreeSky 加入清單",
   "A key is still held down. Press Ctrl, Shift and Alt once, then choose Carry on.":
     "有按鍵仍處於按下狀態。請依序按一下 Ctrl、Shift 和 Alt，然後選擇「繼續」。",
   "Paused. You took over.": "已暫停。你接手了操作。",
@@ -2759,7 +2759,7 @@ const traditionalChinese = {
   "Everything is on": "全部已開啟",
   Shortcut: "快速鍵",
   "Not set": "未設定",
-  "Show Opensky in": "Opensky 顯示位置",
+  "Show FreeSky in": "FreeSky 顯示位置",
   Both: "兩者",
   "Open at login": "登入時開啟",
   More: "更多",
@@ -2794,8 +2794,8 @@ const traditionalChinese = {
     "新 AI 可用之前，目前的 AI 會保持連接。",
   "Say it instead of typing": "以語音代替打字",
   "You can still type": "你仍可以打字",
-  "Start listening when Opensky opens": "開啟 Opensky 時開始聆聽",
-  "Start with “Hey Opensky”": "說「Hey Opensky」開始",
+  "Start listening when FreeSky opens": "開啟 FreeSky 時開始聆聽",
+  "Start with “Hey FreeSky”": "說「Hey FreeSky」開始",
   "Say it to begin without touching anything": "不用動手，說出來就能開始",
   "The microphone stays on. Only {computer} listens for it.":
     "麥克風會一直開著。只有{computer}在聽這句話。",
@@ -2827,7 +2827,7 @@ const traditionalChinese = {
   "Slower. You approve each step.": "較慢，每一步都由你核准。",
   Never: "從不",
   "Never asks": "從不詢問",
-  "Opensky acts without checking with you.": "Opensky 會直接操作，不再詢問。",
+  "FreeSky acts without checking with you.": "FreeSky 會直接操作，不再詢問。",
   "A wrong click could send, buy or delete something. Stop still works at any time.":
     "誤按可能會傳送、購買或刪除內容。你仍可隨時停止。",
   "You can always say or press Stop.": "你隨時可以說「停止」或按停止。",
@@ -2887,14 +2887,14 @@ const traditionalChinese = {
   "Look again only checks the result.": "「再看一次」只會檢查結果。",
   "Scroll sent": "已送出捲動指令",
   "Testing…": "正在測試…",
-  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Opensky.":
-    "你的桌面不允許應用程式設定快速鍵。請在鍵盤設定中加入開啟 Opensky 的快速鍵。",
-  "Opens and hides Opensky from any app.":
-    "在任何應用程式中開啟或隱藏 Opensky。",
+  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens FreeSky.":
+    "你的桌面不允許應用程式設定快速鍵。請在鍵盤設定中加入開啟 FreeSky 的快速鍵。",
+  "Opens and hides FreeSky from any app.":
+    "在任何應用程式中開啟或隱藏 FreeSky。",
   "What you can say": "你可以說什麼",
   "Quick commands that skip your AI": "不需 AI 的快速指令",
   Instructions: "指示",
-  "How Opensky should work with you": "Opensky 應如何配合你",
+  "How FreeSky should work with you": "FreeSky 應如何配合你",
   "Pause when I move the mouse": "移動滑鼠時暫停",
   Easily: "靈敏",
   Less: "較不靈敏",
@@ -2944,21 +2944,21 @@ const traditionalChinese = {
   Back: "返回",
   "Step {now} of {total}": "第 {now} 步，共 {total} 步",
   "Your computer, by voice": "用聲音操作電腦",
-  "Say what you want, or type it. Opensky sees your screen and does the clicking.":
-    "說出或輸入你的需求。Opensky 會查看螢幕並替你點按。",
-  "Set up Opensky": "設定 Opensky",
+  "Say what you want, or type it. FreeSky sees your screen and does the clicking.":
+    "說出或輸入你的需求。FreeSky 會查看螢幕並替你點按。",
+  "Set up FreeSky": "設定 FreeSky",
   "Voice needs one more step": "語音還需要一步",
-  "This copy of Opensky came without speech. You can add it with a short guide, or type for now.":
-    "這份 Opensky 沒有內建語音。你可以依簡短指南加入，或先用打字。",
+  "This copy of FreeSky came without speech. You can add it with a short guide, or type for now.":
+    "這份 FreeSky 沒有內建語音。你可以依簡短指南加入，或先用打字。",
   "Open the guide": "開啟指南",
   "Type for now": "先改用打字",
   "The microphone is off": "麥克風已關閉",
   "Microphone is off": "麥克風已關閉",
-  "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Opensky takes you straight to it.":
-    "按錯了？很容易解決。macOS 只詢問一次，開關現在在「系統設定」中。Opensky 會直接帶你過去。",
-  "Windows keeps the switch in Settings. Opensky takes you straight to it.":
-    "Windows 的開關在「設定」中。Opensky 會直接帶你過去。",
-  "Let Opensky hear you": "讓 Opensky 聽到你",
+  "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. FreeSky takes you straight to it.":
+    "按錯了？很容易解決。macOS 只詢問一次，開關現在在「系統設定」中。FreeSky 會直接帶你過去。",
+  "Windows keeps the switch in Settings. FreeSky takes you straight to it.":
+    "Windows 的開關在「設定」中。FreeSky 會直接帶你過去。",
+  "Let FreeSky hear you": "讓 FreeSky 聽到你",
   "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac.":
     "按下按鈕，當 Mac 詢問時選擇「允許」。你的語音會直接在這台 Mac 上轉成文字。",
   "Press the button and start talking. Your speech turns into text right on this computer.":

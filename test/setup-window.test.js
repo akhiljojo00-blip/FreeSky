@@ -290,7 +290,7 @@ test("setup waits for the microphone's switch in Windows, then goes on by itself
   prefs.permissions = { mic: "test" };
   page.emit("prefs", { ...prefs });
   page.emit("go", "mic");
-  assert.equal(page.heading, "Let Opensky hear you");
+  assert.equal(page.heading, "Let FreeSky hear you");
   prefs.permissions = { mic: "settings" };
   await page.button.onclick();
   assert.equal(page.heading, "The microphone is off");
@@ -354,7 +354,7 @@ test("signing in to ChatGPT again keeps the model somebody chose", async () => {
     await new Promise(setImmediate);
     page.button.onclick();
     assert.equal(choice.model, connects);
-    const text = had === connects ? "Opensky keeps" : "Opensky picked";
+    const text = had === connects ? "FreeSky keeps" : "FreeSky picked";
     assert.deepEqual(said, [
       [
         text + " {model}. You can change it in Settings.",
@@ -1050,10 +1050,10 @@ test("with no free shortcut, setup names the menu bar on a Mac", () => {
     context.go("shortcut");
     assert.equal(context.heading, "Open it from the " + place, platform);
     context.go("ready");
-    assert.equal(context.heading, "Opensky is ready", platform);
+    assert.equal(context.heading, "FreeSky is ready", platform);
     assert(
       live.textContent.startsWith(
-        "Opensky is ready. Open it from the " +
+        "FreeSky is ready. Open it from the " +
           place +
           " whenever you need it.",
       ),
