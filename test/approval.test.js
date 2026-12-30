@@ -564,7 +564,10 @@ test("“Accept All” that Opensky can’t read can be allowed by voice", () =>
   for (const effect of ["pay", "delete", "run"]) {
     const { spoken, how } = ask(click(effect), { number: 47 });
     assert(spoken.strict, effect);
-    assert.match(how, /^Say “Allow 47” or “/);
+    if (effect === "pay" || effect === "delete") {
+      assert.equal(spoken.clickKeyOnly, true, effect);
+      assert.match(how, /Voice can only cancel/);
+    } else assert.match(how, /^Say “Allow 47” or “/);
   }
 });
 
@@ -584,7 +587,7 @@ test("the question names the action and shows the exact words", () => {
     { number: 47, keys: "⌘ ⇧ Return" },
   );
   assert(pay.spoken.strict);
-  assert.equal(pay.how, "Say “Allow 47” or “Don’t pay”");
+  assert.equal(pay.how, "Click Allow or press ⌘ ⇧ Return. Voice can only cancel.");
   assert.match(
     question({ step: click(), kind: "unknown", strict: true }, tr).details,
     /can’t read what this button does/,
@@ -727,7 +730,7 @@ test("the hint is only for the number, and three wrong ones mean no", async () =
   const listen = (texts, strict = true) => {
     const answers = [],
       hints = [];
-    const { spoken } = question({ step: click(), kind: "pay", strict }, tr, {
+    const { spoken } = question({ step: click(), kind: "send", strict }, tr, {
       number: 47,
     });
     const heard = new Answer({

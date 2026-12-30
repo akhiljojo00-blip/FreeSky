@@ -2,6 +2,7 @@ const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const { statSync, realpathSync } = require("node:fs");
 const { win32: path } = require("node:path");
+const { buildChromeReuseArgs } = require("./windows-safety");
 
 const office = (exe) => [
   "Microsoft Office/root/Office16/" + exe,
@@ -109,4 +110,60 @@ async function openWindowsApp(
   }
 }
 
-module.exports = { windowsApps, openWindowsApp };
+function findChromeExecutable({ env = process.env, exists = isFile } = {}) {
+  const candidates = [];
+  const add = (root, relative) => {
+    if (/^[a-z]:[\\/]/i.test(root) && !root.split(/[\\/]/).includes(".."))
+      candidates.push(path.join(root, relative));
+  };
+  for (const root of new Set([
+    env.ProgramFiles,
+    env.ProgramW6432,
+    env["ProgramFiles(x86)"],
+  ]))
+    add(root, chrome);
+  add(env.LOCALAPPDATA, chrome);
+  return candidates.find(exists) || null;
+}
+
+// Reuse a running Chrome instance on Windows when opening a URL:
+// switch to a matching tab when supported, or open a new tab in the existing
+// Chrome instance. Never fall back to Edge and never pass --new-window.
+async function openUrlInExistingChrome(
+  rawUrl,
+  {
+    env = process.env,
+    exists = isFile,
+    isRunning = () => false,
+    focusTab,
+    run = spawn,
+  } = {},
+) {
+  const args = buildChromeReuseArgs(rawUrl);
+  const url = args[0];
+  const running = await isRunning();
+  if (running && typeof focusTab === "function") {
+    const switched = await focusTab(url);
+    if (switched) return { mode: "switched-tab", url };
+  }
+  const file = findChromeExecutable({ env, exists });
+  if (!file)
+    throw Error(
+      "Google Chrome was not found in a standard Windows installation.",
+    );
+  const child = run(file, args, {
+    detached: true,
+    stdio: "ignore",
+    shell: false,
+  });
+  await once(child, "spawn");
+  child.unref();
+  return { mode: running ? "reused-window" : "launched-chrome", url };
+}
+
+module.exports = {
+  windowsApps,
+  openWindowsApp,
+  findChromeExecutable,
+  openUrlInExistingChrome,
+};

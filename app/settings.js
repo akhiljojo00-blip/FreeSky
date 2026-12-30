@@ -618,6 +618,12 @@ const pages = {
         !!prefs.guideMode,
         attempt((on) => set("guideMode", on)),
       ),
+      toggles(
+        tr("Mouse-move takeover"),
+        tr("Pause immediately when you move the mouse"),
+        !!prefs.mouseTakeover,
+        attempt((on) => set("mouseTakeover", on)),
+      ),
       h(".lab", null, tr("Speed mode")),
       choices(
         tr("Speed mode"),

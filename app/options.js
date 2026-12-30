@@ -12,6 +12,7 @@ const options = {
   localVoice: flag,
   slow: flag,
   guideMode: flag,
+  mouseTakeover: flag,
   shareControls: flag,
   oneWindow: flag,
   automaticUpdates: flag,

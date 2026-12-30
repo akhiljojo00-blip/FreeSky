@@ -1,4 +1,5 @@
 const { randomInt } = require("node:crypto");
+const { isClickKeyOnlyKind } = require("../windows-safety");
 
 // Words for an approval. They come from what this computer can see: the action,
 // the control's own name, the app in front and the exact text. The AI's own
@@ -162,7 +163,9 @@ function question(
     details += "\n“" + visible(step.text) + "”";
   no = tr(no);
   const say = (number) => tr("Allow {number}", { number });
+  const clickKeyOnly = isClickKeyOnlyKind(kind);
   // With a number, the question can be answered by voice.
+  // High-risk pay/delete actions require click or keypress to approve; voice can only cancel.
   const spoken = number && {
     yes: tr("Allow"),
     no,
@@ -174,10 +177,15 @@ function question(
       .join("")
       .trim(),
     strict: !!strict,
+    ...(clickKeyOnly && { clickKeyOnly: true, kind }),
   };
-  const how = spoken
-    ? tr("Say “{yes}” or “{no}”", { yes: say(number), no })
-    : keys && tr("{keys} allows. Esc cancels.", { keys });
+  const how = clickKeyOnly
+    ? keys
+      ? tr("Click Allow or press {keys}. Voice can only cancel.", { keys })
+      : tr("Click Allow to confirm. Voice can only cancel.")
+    : spoken
+      ? tr("Say “{yes}” or “{no}”", { yes: say(number), no })
+      : keys && tr("{keys} allows. Esc cancels.", { keys });
   return { title, details, no, yes: tr("Allow"), how, spoken, click };
 }
 

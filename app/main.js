@@ -207,6 +207,14 @@ const {
   cursorTiming,
   parseGuideCommand,
 } = require("./skydive");
+const {
+  PASSWORD_BLOCKED_MESSAGE,
+  isPasswordFocus,
+  assertNotPasswordField,
+  TakeoverController,
+  parseSingleTabCloseIntent,
+  assertSingleTabCloseSafe,
+} = require("./windows-safety");
 const { language, translate } = require("./i18n");
 // By default, each address of a server gets a quarter of a second to answer. On
 // a slow or busy line none of them makes it, and every download and request
@@ -1100,6 +1108,7 @@ function settings() {
     controlNames: !driver.hypr && !driver.gnome && sharesNames(connection),
     pointerMode: pointerMode(config.pointerMode),
     guideMode: !!config.guideMode,
+    mouseTakeover: !!config.mouseTakeover,
     speedMode: speedMode(config.speedMode),
     cursorSpeed: cursorSpeed(config.cursorSpeed),
     overlayColor: overlayColor(config.overlayColor),
@@ -2442,7 +2451,9 @@ const requests = new Map();
 ipcMain.on("result", (event, id, value, error) => {
   if (fromBar(event)) requests.get(id)?.(value, error);
 });
+const takeover = new TakeoverController();
 async function capture(signal) {
+  await assertNotPasswordField(() => driver.focusedElement?.());
   const output = await driver.monitor(signal);
   signal?.throwIfAborted();
   const shot = await driver.screenshot(output.name, signal);
@@ -2461,9 +2472,24 @@ const media = (kind, arg) =>
   unseen && kind !== "record"
     ? unseen.read(() => takeMedia(kind, arg))
     : takeMedia(kind, arg);
-async function takeMedia(kind, arg) {
+function takeMedia(kind, arg) {
+  if (
+    (kind === "frame" || kind === "zoom") &&
+    typeof driver.focusedElement === "function"
+  ) {
+    try {
+      const focused = driver.focusedElement();
+      if (
+        focused &&
+        typeof focused.then !== "function" &&
+        isPasswordFocus(focused)
+      )
+        return Promise.reject(Error(PASSWORD_BLOCKED_MESSAGE));
+    } catch {}
+  }
   if (!windowOnly.active) return captureMedia(kind, arg);
-  if (kind !== "frame" && kind !== "zoom") throw Error(unsupported);
+  if (kind !== "frame" && kind !== "zoom")
+    return Promise.reject(Error(unsupported));
   return windowOnly.read(() => captureMedia(kind, arg));
 }
 // Windows 11 26H2 can refuse live video of the screen to an app like this one,
@@ -2885,6 +2911,21 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
     steps.some((step) => !isGuideActionAllowed(step.action))
   )
     throw Error(GUIDE_BLOCKED_MESSAGE);
+  if (
+    windows &&
+    takeover.checkMouseMove(pointer.cursor?.(), !!config.mouseTakeover)
+  )
+    throw Error("Paused · You took control");
+  const tabCloseIntent = parseSingleTabCloseIntent(request?.text);
+  if (tabCloseIntent) {
+    for (const step of steps) {
+      assertSingleTabCloseSafe({
+        intent: tabCloseIntent,
+        step,
+        activeTitle: "",
+      });
+    }
+  }
   if (windowOnly.active) scopedBatch(steps);
   if (typedDuringVoice()) guard.concurrent = true;
   disarm();
@@ -4482,6 +4523,8 @@ async function run(input, command, scroll) {
     return end("note", tr("Type browser commands in the bar."));
   const guideIntent = parseGuideCommand(input);
   if (guideIntent?.continue && !config.guideMode) change("guideMode", true);
+  // Cleanly re-arm instant takeover when starting a fresh task while idle.
+  if (!busy) takeover.rearm();
   acted = false;
   working = heard = true;
   if (command === undefined) numbers.clear();

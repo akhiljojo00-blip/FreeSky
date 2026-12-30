@@ -4,6 +4,7 @@ const { Speech } = require("../speech");
 const { measureAudio } = require("../wave");
 const { once, quickCommand, spoken, spokenStop } = require("../languages");
 const { examples } = require("./question");
+const { isClickKeyOnlyKind } = require("../windows-safety");
 
 const bare = (text) =>
   String(text)
@@ -21,7 +22,7 @@ const refusals = [
 // “Allow 47” counts only as the whole sentence, and without the number only for
 // a question that isn't strict. Saying no is easier on purpose. “Scroll down” and
 // “Scroll up” turn the pages of a long text.
-function spokenAnswer(text, { yes, no, number, strict }) {
+function spokenAnswer(text, { yes, no, number, strict, clickKeyOnly, kind }) {
   const said = bare(text);
   if (!said) return null;
   const words = once(bare(spoken(text)));
@@ -32,6 +33,7 @@ function spokenAnswer(text, { yes, no, number, strict }) {
   if (dy) return dy > 0 ? "down" : "up";
   const allowed = numberSaid(said, yes);
   if (allowed === undefined) return null;
+  if (clickKeyOnly || isClickKeyOnlyKind(kind)) return null;
   return allowed === number || (allowed === null && !strict) ? true : null;
 }
 // The number in “Allow 47”, null for “Allow” and undefined for anything else.
