@@ -27,6 +27,14 @@ Most desktop AI assistants force a trade-off:
 > *Note: `vendor/controls/win-x64/opensky-controls.exe` currently retains upstream file metadata until rebuilt for FreeSky.*
 
 ---
+## Quick Start
+
+1. **Clone, install, and launch:**
+   ```bash
+   git clone [https://github.com/akhiljojo00-blip/FreeSky.git](https://github.com/akhiljojo00-blip/FreeSky.git)
+   cd FreeSky
+   npm ci
+   npm start
 
 ## Key Features (10/10 Skydive Parity Gate)
 
