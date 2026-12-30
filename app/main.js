@@ -206,6 +206,7 @@ const {
   cursorSpeed,
   cursorTiming,
   parseGuideCommand,
+  classifySteeringInput,
 } = require("./skydive");
 const {
   PASSWORD_BLOCKED_MESSAGE,
@@ -1192,6 +1193,19 @@ setupHandler("set", (event, name, value) => {
 });
 handle("account", (login) => account(login === true));
 handle("checkUpdates", checkForUpdates);
+handle("steer", (_event, text) => {
+  const steering = classifySteeringInput(text);
+  if (!steering) return { ok: false };
+  if (steering.kind === "stop" || steering.kind === "wait") {
+    guard.abort();
+    return { ok: true, kind: steering.kind, preserveVoice: true };
+  }
+  live?.screens?.boost?.();
+  if (live && typeof live.send === "function") {
+    return { ok: true, kind: "redirect", preserveVoice: true, text: steering.text };
+  }
+  return { ok: true, kind: "redirect", preserveVoice: true, text: steering.text };
+});
 handle("startAtLogin", (enabled) => {
   if (typeof enabled !== "boolean") throw Error("Choose on or off.");
   login.set(enabled);

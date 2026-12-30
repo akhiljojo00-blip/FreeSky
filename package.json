@@ -24,6 +24,7 @@
     "smoke:browser": "node scripts/run-window.js browser-smoke",
     "smoke": "node scripts/start.js scripts/smoke.js",
     "check": "prettier --check app scripts test design/*.html design/*.json package.json && node --test",
+    "check:parity": "node scripts/check_parity.js",
     "design": "node scripts/design.js",
     "design:screens": "node scripts/start.js scripts/design-screens.js",
     "audit:deps": "node scripts/check-dependencies.js && npm audit --include=dev --include=optional --include=peer --audit-level=moderate && npm audit signatures",

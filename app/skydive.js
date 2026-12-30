@@ -203,6 +203,18 @@ function parseSpeedCommand(input) {
   return null;
 }
 
+// Unified streaming voice+text mid-task steering classifier.
+// Keeps the active voice session alive when redirecting or pausing in-flight work.
+function classifySteeringInput(input) {
+  const text = normalize(input);
+  if (!text) return null;
+  if (/^(?:stop|cancel|abort|never ?mind)$/.test(text))
+    return { kind: "stop", preserveVoice: true, text: String(input).trim() };
+  if (/^(?:wait|hold on|pause|hang on)$/.test(text))
+    return { kind: "wait", preserveVoice: true, text: String(input).trim() };
+  return { kind: "redirect", preserveVoice: true, text: String(input).trim() };
+}
+
 module.exports = {
   OVERLAY_COLORS,
   COLOR_NAMES,
@@ -225,4 +237,5 @@ module.exports = {
   parseColorCommand,
   parseGuideCommand,
   parseSpeedCommand,
+  classifySteeringInput,
 };

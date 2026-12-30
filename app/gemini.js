@@ -24,6 +24,11 @@ const { liveModels } = require("./providers");
 const { untrusted } = require("./certificates");
 const { googleLocationError } = require("./trouble");
 const { ProxiedSocket } = require("./proxy");
+const {
+  sampleSignature,
+  hasMeaningfulChange,
+  AdaptiveCadence,
+} = require("./screen-sample");
 
 const jpeg = "data:image/jpeg;base64,";
 const frameInterval = 1000;
@@ -77,18 +82,26 @@ function ending(code, reason, model) {
 // One capture at a time. Skip unchanged background frames.
 // A tool result must never be paired with a frame taken before the action.
 class ScreenStream {
-  constructor(frame, send, error, displayVersion = () => 0) {
+  constructor(frame, send, error, displayVersion = () => 0, options = {}) {
     this.frame = frame;
     this.displayVersion = displayVersion;
     this.send = send;
     this.error = error;
     this.lastSent = -Infinity;
+    this.previousSig = null;
+    this.cadence = options.cadence || new AdaptiveCadence(options.speedMode);
+    this.minChangedRatio = options.minChangedRatio ?? 0.05;
     this.controller = new AbortController();
+  }
+  boost() {
+    this.cadence.boost();
+    this.previousSig = null;
   }
   close() {
     clearTimeout(this.timer);
     this.controller.abort();
     this.previous = null;
+    this.previousSig = null;
   }
   async update(inline = false) {
     const { signal } = this.controller;
@@ -103,25 +116,38 @@ class ScreenStream {
       if (!signal.aborted && this.continuous)
         this.timer = setTimeout(
           () => this.update().catch(this.error),
-          frameInterval,
+          this.cadence.currentMs,
         );
     }
   }
   async capture(signal, inline) {
     let frame = await this.frame(this.continuous);
-    // Matching pixels on two screens don't make them the same target.
-    const unchanged = () =>
-      this.previous === frame && this.version === this.displayVersion();
+    let nextSig = sampleSignature(frame);
+    // Matching pixels (or tiny clock-tick/cursor noise) on the same screen
+    // don't warrant burning tokens or GPU/CPU time.
+    const unchanged = () => {
+      if (this.version !== this.displayVersion()) return false;
+      if (this.previous === frame) return true;
+      if (!this.continuous) return false;
+      return !hasMeaningfulChange(this.previousSig, nextSig, {
+        minChangedRatio: this.minChangedRatio,
+      });
+    };
     // Gemini's ordered content and tool responses accept an inline image.
     // This keeps a new observation tied to the exact request that needs it.
     if (inline && !signal.aborted) {
       if (!frame?.startsWith(jpeg))
         throw Error("Missing Gemini Live screen frame.");
       this.previous = frame;
+      this.previousSig = nextSig;
       this.version = this.displayVersion();
+      this.cadence.nextDelay(true);
       return frame.slice(jpeg.length);
     }
-    if (signal.aborted || !frame || unchanged()) return;
+    if (signal.aborted || !frame || unchanged()) {
+      if (this.continuous) this.cadence.nextDelay(false);
+      return;
+    }
     const wait = this.lastSent + frameInterval - performance.now();
     if (wait > 0) {
       // A just-completed action may still have the same view. In that case
@@ -129,14 +155,20 @@ class ScreenStream {
       await delay(Math.ceil(wait), null, { signal }).catch(() => {});
       if (signal.aborted) return;
       frame = await this.frame(this.continuous);
+      nextSig = sampleSignature(frame);
     }
-    if (signal.aborted || !frame || unchanged()) return;
+    if (signal.aborted || !frame || unchanged()) {
+      if (this.continuous) this.cadence.nextDelay(false);
+      return;
+    }
     if (!frame.startsWith(jpeg))
       throw Error("Gemini Live needs a JPEG screen frame.");
     this.send(frame.slice(jpeg.length));
     this.lastSent = performance.now();
     this.previous = frame;
+    this.previousSig = nextSig;
     this.version = this.displayVersion();
+    this.cadence.nextDelay(true);
   }
 }
 
