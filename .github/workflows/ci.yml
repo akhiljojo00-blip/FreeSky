@@ -153,12 +153,12 @@ jobs:
            (github.event_name == 'pull_request' && github.base_ref == 'main' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
             contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
-        run: node scripts/check-mac-launch.js dist/mac*/Opensky.app
+        run: node scripts/check-mac-launch.js dist/mac*/FreeSky.app
       - name: Test speech recognition and a spoken multi-step desktop task
         shell: bash
         run: |
           case "$RUNNER_OS" in
-            macOS) folder=(dist/mac*/Opensky.app/Contents/Resources/whisper) ;;
+            macOS) folder=(dist/mac*/FreeSky.app/Contents/Resources/whisper) ;;
             Windows) folder=(dist/win-unpacked/resources/whisper) ;;
             Linux) folder=(dist/linux-unpacked/resources/whisper) ;;
           esac

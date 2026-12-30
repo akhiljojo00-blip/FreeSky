@@ -1202,9 +1202,19 @@ handle("steer", (_event, text) => {
   }
   live?.screens?.boost?.();
   if (live && typeof live.send === "function") {
-    return { ok: true, kind: "redirect", preserveVoice: true, text: steering.text };
+    return {
+      ok: true,
+      kind: "redirect",
+      preserveVoice: true,
+      text: steering.text,
+    };
   }
-  return { ok: true, kind: "redirect", preserveVoice: true, text: steering.text };
+  return {
+    ok: true,
+    kind: "redirect",
+    preserveVoice: true,
+    text: steering.text,
+  };
 });
 handle("startAtLogin", (enabled) => {
   if (typeof enabled !== "boolean") throw Error("Choose on or off.");
@@ -2641,7 +2651,8 @@ async function showPointer({ x, y }, point, bounds) {
   overlay.showInactive();
   const timing = cursorTiming(config.cursorSpeed);
   const slow = config.cursorSpeed === "slow" || !!config.slow;
-  const transitionMs = config.slow && !config.cursorSpeed ? 420 : timing.pointerTransitionMs;
+  const transitionMs =
+    config.slow && !config.cursorSpeed ? 420 : timing.pointerTransitionMs;
   sendMark(
     { action: "pointer", x, y, slow, transitionMs },
     windows && point,

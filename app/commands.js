@@ -577,7 +577,16 @@ function validate(steps) {
         "Give seconds as a whole number.",
       );
     if (
-      ["move", "label", "line", "box", "circle", "arrow", "callout", "copy_region"].includes(a) ||
+      [
+        "move",
+        "label",
+        "line",
+        "box",
+        "circle",
+        "arrow",
+        "callout",
+        "copy_region",
+      ].includes(a) ||
       x != null ||
       y != null
     ) {

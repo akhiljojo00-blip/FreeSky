@@ -587,7 +587,10 @@ test("the question names the action and shows the exact words", () => {
     { number: 47, keys: "⌘ ⇧ Return" },
   );
   assert(pay.spoken.strict);
-  assert.equal(pay.how, "Click Allow or press ⌘ ⇧ Return. Voice can only cancel.");
+  assert.equal(
+    pay.how,
+    "Click Allow or press ⌘ ⇧ Return. Voice can only cancel.",
+  );
   assert.match(
     question({ step: click(), kind: "unknown", strict: true }, tr).details,
     /can’t read what this button does/,

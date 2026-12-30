@@ -19,10 +19,18 @@ const { local, validate } = require("../app/commands");
 const { setOption } = require("../app/options");
 
 test("overlay color presets expose gold, cyan, emerald, crimson, and white with dark card surfaces", () => {
-  assert.deepEqual(COLOR_NAMES, ["gold", "cyan", "emerald", "crimson", "white"]);
+  assert.deepEqual(COLOR_NAMES, [
+    "gold",
+    "cyan",
+    "emerald",
+    "crimson",
+    "white",
+  ]);
   for (const name of COLOR_NAMES) {
     const preset = OVERLAY_COLORS[name];
-    assert.ok(preset.accent && preset.stroke && preset.cardBg && preset.cardText);
+    assert.ok(
+      preset.accent && preset.stroke && preset.cardBg && preset.cardText,
+    );
     assert.equal(overlayTheme(name).name, name);
   }
   assert.equal(overlayColor("GOLD"), "gold");

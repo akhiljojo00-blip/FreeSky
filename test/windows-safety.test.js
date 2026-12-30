@@ -99,7 +99,10 @@ test("TakeoverController triggers on mouse move beyond threshold and re-arms cle
 });
 
 test("existing-Chrome reuse validates URLs, never uses --new-window, and never falls back to Edge", async () => {
-  assert.equal(parseChromeUrl("https://example.com/path"), "https://example.com/path");
+  assert.equal(
+    parseChromeUrl("https://example.com/path"),
+    "https://example.com/path",
+  );
   assert.equal(parseChromeUrl("javascript:alert(1)"), null);
   assert.equal(parseChromeUrl("https://user:pass@example.com"), null);
   assert.deepEqual(buildChromeReuseArgs("https://example.com"), [
@@ -157,7 +160,10 @@ test("single-tab-close isolation blocks window/app escalation and checks active 
     true,
   );
   assert.equal(isTabCloseEscalation({ action: "press", text: "ctrl+q" }), true);
-  assert.equal(isTabCloseEscalation({ action: "press", text: "ctrl+w" }), false);
+  assert.equal(
+    isTabCloseEscalation({ action: "press", text: "ctrl+w" }),
+    false,
+  );
 
   const intent = parseSingleTabCloseIntent("close the YouTube tab");
   assert.throws(() =>

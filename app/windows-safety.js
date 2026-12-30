@@ -53,9 +53,10 @@ class TakeoverController {
   begin(point = null) {
     this.latched = false;
     this.reason = null;
-    this.origin = point && Number.isFinite(point.x) && Number.isFinite(point.y)
-      ? { x: point.x, y: point.y }
-      : null;
+    this.origin =
+      point && Number.isFinite(point.x) && Number.isFinite(point.y)
+        ? { x: point.x, y: point.y }
+        : null;
   }
   trigger(reason = "takeover") {
     this.latched = true;
@@ -69,17 +70,16 @@ class TakeoverController {
   }
   checkMouseMove(current, enabled = false) {
     if (!enabled) return false;
-    if (
-      !current ||
-      !Number.isFinite(current.x) ||
-      !Number.isFinite(current.y)
-    )
+    if (!current || !Number.isFinite(current.x) || !Number.isFinite(current.y))
       return false;
     if (!this.origin) {
       this.origin = { x: current.x, y: current.y };
       return false;
     }
-    const dist = Math.hypot(current.x - this.origin.x, current.y - this.origin.y);
+    const dist = Math.hypot(
+      current.x - this.origin.x,
+      current.y - this.origin.y,
+    );
     if (dist > this.threshold) {
       this.trigger("mouse-move");
       return true;
@@ -128,8 +128,7 @@ function parseSingleTabCloseIntent(input) {
     .replace(/[.!?。]+$/u, "")
     .replace(/\s+/g, " ");
   if (!text) return null;
-  const named =
-    /^close (?:the |my )?(.+?) tab$/.exec(text);
+  const named = /^close (?:the |my )?(.+?) tab$/.exec(text);
   if (named) return { target: named[1].trim() };
   if (/^close (?:this |the |current |active )?tab$/.test(text))
     return { target: null };
@@ -157,15 +156,10 @@ function assertSingleTabCloseSafe({ intent, step, activeTitle = "" } = {}) {
     step?.action === "press" && typeof step.text === "string"
       ? step.text.toLowerCase().replace(/\s+/g, "")
       : "";
-  if (
-    intent.target &&
-    (key === "ctrl+w" || key === "primary+w")
-  ) {
+  if (intent.target && (key === "ctrl+w" || key === "primary+w")) {
     const title = String(activeTitle || "").toLowerCase();
     if (!title || !title.includes(intent.target.toLowerCase()))
-      throw Error(
-        `Blocked: active tab does not match “${intent.target}”.`,
-      );
+      throw Error(`Blocked: active tab does not match “${intent.target}”.`);
   }
 }
 

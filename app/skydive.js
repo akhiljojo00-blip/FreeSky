@@ -150,7 +150,8 @@ function parseColorCommand(input) {
   const match =
     /^(?:change |set |switch |make )?(?:the )?(?:overlay(?: text| highlight| border| arrow| label)?|highlight|annotation)(?: color| colour)? (?:to )?(gold|cyan|emerald|crimson|white)$/.exec(
       text,
-    ) || /^(?:use )?(gold|cyan|emerald|crimson|white) (?:overlay|highlights?|annotations?|theme)$/.exec(
+    ) ||
+    /^(?:use )?(gold|cyan|emerald|crimson|white) (?:overlay|highlights?|annotations?|theme)$/.exec(
       text,
     );
   if (!match) return null;

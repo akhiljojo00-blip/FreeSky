@@ -1265,9 +1265,7 @@ const screens = {
       ),
       foot(
         prefs.startAtLoginAvailable && toggle,
-        primary(tr("Start using FreeSky"), () =>
-          sky.invoke("setup", "finish"),
-        ),
+        primary(tr("Start using FreeSky"), () => sky.invoke("setup", "finish")),
       ),
     );
   },

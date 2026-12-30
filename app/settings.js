@@ -649,7 +649,11 @@ const pages = {
           { value: "slow", title: tr("Slow"), detail: tr("Easy to follow") },
           { value: "normal", title: tr("Normal"), detail: tr("Balanced") },
           { value: "fast", title: tr("Fast"), detail: tr("Quick glides") },
-          { value: "instant", title: tr("Instant"), detail: tr("Jump right there") },
+          {
+            value: "instant",
+            title: tr("Instant"),
+            detail: tr("Jump right there"),
+          },
         ],
         prefs.cursorSpeed || "normal",
         attempt((speed) => set("cursorSpeed", speed)),
