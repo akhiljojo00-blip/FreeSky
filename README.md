@@ -1,34 +1,20 @@
 # FreeSky
 
-**FreeSky** is a standalone, open-source, Windows-first desktop AI agent inspired by ChatGPT Skydive. Tell it what to do by voice or text to see your screen, annotate, guide, click, scroll, and type across Windows apps.
+**FreeSky** is a standalone, open-source, Windows-first AI desktop assistant by **[Akhil Jojo](https://github.com/akhiljojo00-blip)** — built as a feature-parity fork of [Opensky](https://github.com/saadkamal/opensky) (MIT) with Skydive-style live control, visual guidance, and hardened Windows safety guards.
 
-> **Attribution:** FreeSky is maintained by **Akhil Jojo** ([github.com/akhiljojo00-blip](https://github.com/akhiljojo00-blip)) and is built on top of **[Opensky](https://github.com/saadkamal/opensky)** (MIT License, `Copyright (c) 2026 Saad Kamal and Opensky contributors`). See [LICENSE](LICENSE) for the full MIT license notice.
+> **Upstream attribution:** Built on top of **Opensky** (`Copyright (c) 2026 Saad Kamal and Opensky contributors`, MIT License). Upstream auto-update polling is disabled (`build.publish: []`) so FreeSky remains strictly isolated.
 
-## Status
+## Key Features (10/10 Parity Gate)
+- **Click-through Annotation Overlay:** Circles/ellipses, arrowheads, callout cards, and voice/text color presets (`gold`, `cyan`, `emerald`, `crimson`, `white`).
+- **Guide Mode ("Teach Me"):** Annotate-only mode that hard-blocks real mouse, keyboard, scroll, and app-launch actions.
+- **Adaptive Frame-Delta Capture:** 64-bin tile delta gating with smooth FPS backoff tuned for laptop GPUs (e.g., RTX 2050 4 GB VRAM).
+- **Unified Voice + Text Steering:** Steer or interrupt mid-task (`stop`, `wait`, redirect) inside the same live session without tearing down voice.
+- **Speed & Cursor Presets:** `default` / `fastest` cadence toggle and `slow` / `normal` / `fast` / `instant` cursor presets.
+- **Instant Takeover & Safety Guards:** Double-`Esc`, `Ctrl+Space`, and optional mouse-move takeover with clean idle re-arm; password-field screenshot blocking; click/key-only approval for `pay`/`delete`; existing-Chrome reuse; single-tab-close isolation.
+- **Bring Your Own AI:** Works with **Gemini 4 Live**, OpenRouter, OpenAI, local Ollama, or local `whisper-server`.
 
-- **Phase 1 (Complete):** FreeSky rebrand, upstream auto-updater isolation, clean baseline test suite, and [ChatGPT Skydive Parity Matrix](docs/SKYDIVE_PARITY_MATRIX.md).
-- **Upstream Auto-Updater:** Intentionally **disabled** in `app/updates.js` and `package.json` (`build.publish: []`) so FreeSky never checks or overwrites itself with upstream `saadkamal/opensky` binaries.
-
-## Development (Windows)
-
-```powershell
-# Install dependencies (using locked versions)
-npm ci --ignore-scripts
-
-# Run the test suite
-npm test
-
-# Check formatting + tests
-npm run check
-
-# Launch FreeSky locally
+## Verify
+```bash
+npm ci
+npm run check:parity   # Verifies MIT license, updater isolation, parity matrix, and full test suite
 npm start
-```
-
-## Documentation
-
-- [Skydive Parity Matrix](docs/SKYDIVE_PARITY_MATRIX.md) — Current `HAVE` / `PARTIAL` / `MISSING` audit and Batch A/B/C porting plan.
-- [Product Guide](PRODUCT.md) — Feature rules and safety guarantees inherited from Opensky.
-- [Security & Privacy](SECURITY.md) — Isolation, consent, and data boundaries.
-- [Design System](DESIGN.md) — UI tokens, components, and flows.
-- [License](LICENSE) — MIT License (`Copyright (c) 2026 Saad Kamal and Opensky contributors`).
