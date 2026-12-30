@@ -981,7 +981,7 @@ function tellNews() {
             ),
           }
         : {
-            title: tr("Opensky checks for updates"),
+            title: tr("FreeSky checks for updates"),
             text: tr(
               "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.",
             ),
@@ -2204,11 +2204,11 @@ function stop(message = "", { listen = false } = {}) {
 // What the icon says when there's nothing to do. An open microphone must never
 // be a surprise.
 const restingTip = () =>
-  waits() ? "Opensky · " + tr("Waiting for “Hey Opensky”") : "Opensky";
+  waits() ? "FreeSky · " + tr("Waiting for “Hey FreeSky”") : "FreeSky";
 function listeningTip() {
   return liveModels[provider()] || provider() === "minicpm"
-    ? tr("Opensky · Sharing screen and microphone")
-    : tr("Opensky · Listening");
+    ? tr("FreeSky · Sharing screen and microphone")
+    : tr("FreeSky · Listening");
 }
 // Ran without the AI.
 const ranHere = (request) =>
@@ -3509,7 +3509,7 @@ function connect() {
   // bar stays, with Stop in reach.
   function prepare() {
     if (!reviewing() && visibility.park()) {
-      presence?.setToolTip(voice ? listeningTip() : tr("Opensky · Working"));
+      presence?.setToolTip(voice ? listeningTip() : tr("FreeSky · Working"));
       // A button's name shows below it, in a window of its own. Hyprland fades
       // that out for 0.15 seconds after the bar is gone.
       const named =

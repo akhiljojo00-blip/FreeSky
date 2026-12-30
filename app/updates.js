@@ -1,10 +1,11 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { translate } = require("./i18n");
-const repository = "saadkamal/opensky";
-const github = "https://github.com/" + repository + "/releases";
-const catalog =
-  "https://api.github.com/repos/" + repository + "/releases?per_page=30";
+// FreeSky is a standalone fork. Upstream auto-updates are disabled so FreeSky
+// never checks or overwrites itself with upstream Opensky binaries.
+const repository = null;
+const github = null;
+const catalog = null;
 const day = 24 * 60 * 60 * 1000;
 const versionPattern = /^(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})$/;
 function newer(a, b) {
@@ -52,7 +53,7 @@ function findUpdate(releases, current, platform, arch) {
       ],
     }[platform];
     if (!target) continue;
-    const prefix = "Opensky-" + version + "-";
+    const prefix = "FreeSky-" + version + "-";
     const file = prefix + target[0];
     const manual =
       platform === "linux"
@@ -105,7 +106,7 @@ function installsItself({
   if (platform === "darwin")
     return !/^\/Volumes\/|\/AppTranslocation\//.test(execPath);
   if (platform === "win32")
-    return exists(path.join(path.dirname(execPath), "Uninstall Opensky.exe"));
+    return exists(path.join(path.dirname(execPath), "Uninstall FreeSky.exe"));
   return !!env.APPIMAGE && writable(path.dirname(env.APPIMAGE));
 }
 
@@ -149,6 +150,11 @@ class Updates {
   // asks GitHub, nothing is sent.
   schedule(choice) {
     this.close();
+    if (!repository) {
+      this.enabled = false;
+      if (this.updater) this.updater.autoInstallOnAppQuit = false;
+      return;
+    }
     this.enabled = choice === true && this.app.isPackaged;
     if (this.updater) this.updater.autoInstallOnAppQuit = this.enabled;
     if (!this.enabled) return;
@@ -163,6 +169,7 @@ class Updates {
     clearInterval(this.timer);
   }
   shouldTell(choice) {
+    if (!repository) return false;
     return typeof choice !== "boolean" && this.app.isPackaged;
   }
   // What the bar can mention when it has nothing else to say.
@@ -174,15 +181,17 @@ class Updates {
     this.offer = null;
   }
   page(update = this.offer) {
+    if (!github) return Promise.resolve();
     return this.shell.openExternal(
       github + (update ? "/tag/v" + update.version : ""),
     );
   }
   async latest() {
+    if (!catalog) return undefined;
     const response = await this.request(catalog, {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "Opensky-update-check",
+        "User-Agent": "FreeSky-update-check",
       },
       redirect: "error",
       signal: AbortSignal.timeout(12000),
@@ -209,6 +218,17 @@ class Updates {
   // A daily check is quiet: it downloads the update and leaves an offer.
   // Someone who asks while that runs joins it instead of starting another.
   async check(manual = true) {
+    if (!repository) {
+      if (manual)
+        await this.confirm(
+          this.tr("Updates are disabled"),
+          this.tr(
+            "FreeSky is a standalone fork running {version}. Upstream auto-updates are disabled.",
+            { version: this.current },
+          ),
+        );
+      return;
+    }
     if (this.checking) {
       if (!manual || !this.quiet) return;
       this.quiet = false;
@@ -345,6 +365,7 @@ class Updates {
       });
     }
     const engine = this.updater;
+    if (!github) throw Error("Updates are disabled.");
     engine.setFeedURL({
       provider: "generic",
       url: github + "/download/v" + update.version + "/",

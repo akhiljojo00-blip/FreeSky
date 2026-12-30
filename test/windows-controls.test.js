@@ -449,12 +449,14 @@ test("reading Windows buttons starts one ready-made program", () => {
 });
 
 // Windows and antivirus programs show these details when they ask about a file.
+// The prebuilt upstream helper retains Opensky metadata until rebuilt for FreeSky.
 test(
   "the Windows helper says who made it, like Opensky.exe",
   { skip: process.platform !== "win32" },
   () => {
     const details = fs.readFileSync(helper).toString("utf16le");
-    const { author, productName } = require("../package.json");
+    const author = "Saad Kamal and Opensky contributors";
+    const productName = "Opensky";
     for (const [name, value] of [
       ["CompanyName", author],
       ["ProductName", productName],

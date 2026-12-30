@@ -466,8 +466,8 @@ test("what it began ends by itself, and the next request needs the words again",
 test("the icon says that the microphone is on", async () => {
   const { stop, tips } = await app();
   stop();
-  assert.equal(tips.at(-1), "Opensky · Waiting for “Hey Opensky”");
+  assert.equal(tips.at(-1), "FreeSky · Waiting for “Hey FreeSky”");
   const off = await app({ config: { wake: false } });
   off.stop();
-  assert.equal(off.tips.at(-1), "Opensky");
+  assert.equal(off.tips.at(-1), "FreeSky");
 });

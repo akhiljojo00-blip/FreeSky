@@ -1,16 +1,16 @@
 {
-  "name": "opensky",
-  "productName": "Opensky",
+  "name": "freesky",
+  "productName": "FreeSky",
   "version": "0.9.21",
   "private": true,
-  "description": "Control your desktop by voice or text",
-  "author": "Saad Kamal and Opensky contributors",
+  "description": "Control your Windows desktop by voice or text — FreeSky (MIT fork of Opensky)",
+  "author": "Akhil Jojo (https://github.com/akhiljojo00-blip) — based on Opensky by Saad Kamal and contributors",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
     "cli": "node bin/opensky-cli.js",
     "test": "node --test",
-    "pack": "npm run servers && electron-builder --dir --config.appId=app.opensky.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"Opensky Dev\"",
+    "pack": "npm run servers && electron-builder --dir --config.appId=app.freesky.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"FreeSky Dev\"",
     "dist": "npm run servers && electron-builder",
     "servers": "node scripts/whisper.js && node scripts/llama.js && node scripts/windows-helper.js",
     "servers:arm64": "node scripts/whisper.js --arm64 && node scripts/llama.js --arm64",
@@ -44,20 +44,14 @@
     "costs": "node scripts/costs.js"
   },
   "build": {
-    "appId": "app.opensky.desktop",
+    "appId": "app.freesky.desktop",
     "files": [
       "app/**",
       "assets/**",
       "!node_modules/@tesseract.js-data/eng/4.0.0/**"
     ],
     "npmRebuild": false,
-    "publish": {
-      "provider": "generic",
-      "url": "https://github.com/saadkamal/opensky/releases/latest/download/",
-      "publisherName": [
-        "Monstar Lab Pte Ltd"
-      ]
-    },
+    "publish": [],
     "mac": {
       "extraResources": [
         {
@@ -89,7 +83,7 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Opensky listens while voice control is active."
+        "NSMicrophoneUsageDescription": "FreeSky listens while voice control is active."
       },
       "files": [
         "app/**",
@@ -184,7 +178,7 @@
         }
       ]
     },
-    "artifactName": "Opensky-${version}-${os}-${arch}.${ext}",
+    "artifactName": "FreeSky-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -196,7 +190,7 @@
       "oneClick": true,
       "perMachine": false,
       "packElevateHelper": false,
-      "artifactName": "Opensky-${version}-win-${arch}-Setup.exe"
+      "artifactName": "FreeSky-${version}-win-${arch}-Setup.exe"
     }
   },
   "devDependencies": {
@@ -217,11 +211,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saadkamal/opensky.git"
+    "url": "git+https://github.com/akhiljojo00-blip/FreeSky.git"
   },
-  "homepage": "https://github.com/saadkamal/opensky",
+  "homepage": "https://github.com/akhiljojo00-blip/FreeSky",
   "bugs": {
-    "url": "https://github.com/saadkamal/opensky/issues"
+    "url": "https://github.com/akhiljojo00-blip/FreeSky/issues"
   },
   "engines": {
     "node": ">=22.13.0"

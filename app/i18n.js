@@ -503,6 +503,7 @@ const korean = {
   "Looking at your screen": "화면을 보는 중",
   "Couldn’t find that on your screen.": "화면에서 찾을 수 없습니다.",
   "Ask Opensky": "Opensky에게 요청",
+  "Ask FreeSky": "FreeSky에게 요청",
   "Stop listening": "듣기 중지",
   "Settings…": "설정…",
   "Check for updates": "업데이트 확인",
@@ -583,6 +584,7 @@ const korean = {
   "The microphone stays on. Only {computer} listens for it.":
     "마이크가 계속 켜져 있습니다. {computer}에서만 이 말을 듣습니다.",
   "Waiting for “Hey Opensky”": "“Hey Opensky”를 기다리는 중",
+  "Waiting for “Hey FreeSky”": "“Hey FreeSky”를 기다리는 중",
   "{service} hears you directly while you talk.":
     "말하는 동안 {service}에서 음성을 직접 듣습니다.",
   "Turn speech into text on {computer}": "{computer}에서 음성을 텍스트로 변환",
@@ -708,7 +710,11 @@ const korean = {
     "이 앱은 스스로 업데이트할 수 없습니다. 새 버전을 다운로드하세요.",
   "Update automatically": "자동으로 업데이트",
   "Restart to update": "다시 시작하여 업데이트",
-  "Opensky checks for updates": "Opensky가 업데이트를 확인합니다",
+  "FreeSky checks for updates": "FreeSky가 업데이트를 확인합니다",
+  "Updates are disabled": "업데이트가 비활성화됨",
+  "Updates are disabled.": "업데이트가 비활성화되어 있습니다.",
+  "FreeSky is a standalone fork running {version}. Upstream auto-updates are disabled.":
+    "FreeSky는 {version}을(를) 실행 중인 독립 포크입니다. 상위 자동 업데이트는 비활성화되어 있습니다.",
   "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.":
     "하루에 한 번 GitHub에 새 버전이 있는지 확인합니다. GitHub에는 인터넷 주소만 보이고, 말하거나 하는 일은 전달되지 않습니다.",
   "Keep on": "계속 켜 두기",
@@ -929,7 +935,7 @@ const korean = {
   "X11 input via xdotool.": "xdotool을 통해 X11 입력을 제어합니다.",
   "Install grim to capture your display.":
     "화면을 캡처하려면 grim을 설치하세요.",
-  "Drag to move Opensky": "드래그하여 Opensky 이동",
+  "Drag to move FreeSky": "드래그하여 FreeSky 이동",
   "Ask Opensky…": "Opensky에 요청하세요…",
   Command: "명령",
   Settings: "설정",
@@ -959,10 +965,10 @@ const korean = {
   Listening: "듣는 중",
   Working: "작업 중",
 
-  "Quit Opensky": "Opensky 종료",
-  "Opensky · Sharing screen and microphone": "Opensky · 화면 및 마이크 공유 중",
-  "Opensky · Listening": "Opensky · 듣는 중",
-  "Opensky · Working": "Opensky · 작업 중",
+  "Quit FreeSky": "FreeSky 종료",
+  "FreeSky · Sharing screen and microphone": "FreeSky · 화면 및 마이크 공유 중",
+  "FreeSky · Listening": "FreeSky · 듣는 중",
+  "FreeSky · Working": "FreeSky · 작업 중",
   "Listening…": "듣는 중…",
 
   "Whisper didn’t recognize a command. Try again or type it.":
@@ -1576,6 +1582,7 @@ const simplifiedChinese = {
   "Looking at your screen": "正在查看你的屏幕",
   "Couldn’t find that on your screen.": "在屏幕上找不到它。",
   "Ask Opensky": "询问 Opensky",
+  "Ask FreeSky": "询问 FreeSky",
   "Stop listening": "停止聆听",
   "Settings…": "设置…",
   "Check for updates": "检查更新",
@@ -1651,6 +1658,7 @@ const simplifiedChinese = {
   "The microphone stays on. Only {computer} listens for it.":
     "麦克风会一直开着。只有{computer}在听这句话。",
   "Waiting for “Hey Opensky”": "正在等待“Hey Opensky”",
+  "Waiting for “Hey FreeSky”": "正在等待“Hey FreeSky”",
   "{service} hears you directly while you talk.":
     "说话时，{service} 会直接听到你的声音。",
   "Turn speech into text on {computer}": "在{computer}上把语音转成文字",
@@ -1768,7 +1776,11 @@ const simplifiedChinese = {
     "这个副本无法自行更新。请下载新版本。",
   "Update automatically": "自动更新",
   "Restart to update": "重新启动以更新",
-  "Opensky checks for updates": "Opensky 会检查更新",
+  "FreeSky checks for updates": "FreeSky 会检查更新",
+  "Updates are disabled": "更新已禁用",
+  "Updates are disabled.": "更新已禁用。",
+  "FreeSky is a standalone fork running {version}. Upstream auto-updates are disabled.":
+    "FreeSky 是运行 {version} 的独立分支。上游自动更新已禁用。",
   "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.":
     "每天向 GitHub 询问一次是否有新版本。GitHub 能看到你的网络地址，但看不到你说了什么或做了什么。",
   "Keep on": "保持开启",
@@ -1942,7 +1954,7 @@ const simplifiedChinese = {
     "已找到 Hyprland 工具。请仅使用一台显示器。",
   "X11 input via xdotool.": "通过 xdotool 在 X11 中输入。",
   "Install grim to capture your display.": "请安装 grim 以截取屏幕画面。",
-  "Drag to move Opensky": "拖动以移动 Opensky",
+  "Drag to move FreeSky": "拖动以移动 FreeSky",
   "Ask Opensky…": "问问 Opensky…",
   Command: "指令",
   Settings: "设置",
@@ -1972,10 +1984,10 @@ const simplifiedChinese = {
   Listening: "正在聆听",
   Working: "正在处理",
 
-  "Quit Opensky": "退出 Opensky",
-  "Opensky · Sharing screen and microphone": "Opensky · 正在共享屏幕和麦克风",
-  "Opensky · Listening": "Opensky · 正在聆听",
-  "Opensky · Working": "Opensky · 正在处理",
+  "Quit FreeSky": "退出 FreeSky",
+  "FreeSky · Sharing screen and microphone": "FreeSky · 正在共享屏幕和麦克风",
+  "FreeSky · Listening": "FreeSky · 正在聆听",
+  "FreeSky · Working": "FreeSky · 正在处理",
   "Listening…": "正在聆听…",
 
   "Whisper didn’t recognize a command. Try again or type it.":
@@ -2652,6 +2664,7 @@ const traditionalChinese = {
   "Looking at your screen": "正在查看你的螢幕",
   "Couldn’t find that on your screen.": "在螢幕上找不到它。",
   "Ask Opensky": "詢問 Opensky",
+  "Ask FreeSky": "詢問 FreeSky",
   "Stop listening": "停止聆聽",
   "Settings…": "設定…",
   "Check for updates": "檢查更新",
@@ -2727,6 +2740,7 @@ const traditionalChinese = {
   "The microphone stays on. Only {computer} listens for it.":
     "麥克風會一直開著。只有{computer}在聽這句話。",
   "Waiting for “Hey Opensky”": "正在等待「Hey Opensky」",
+  "Waiting for “Hey FreeSky”": "正在等待「Hey FreeSky」",
   "{service} hears you directly while you talk.":
     "說話時，{service} 會直接聽到你的聲音。",
   "Turn speech into text on {computer}": "在{computer}上把語音轉成文字",
@@ -2845,7 +2859,11 @@ const traditionalChinese = {
     "這個副本無法自行更新。請下載新版本。",
   "Update automatically": "自動更新",
   "Restart to update": "重新啟動以更新",
-  "Opensky checks for updates": "Opensky 會檢查更新",
+  "FreeSky checks for updates": "FreeSky 會檢查更新",
+  "Updates are disabled": "更新已停用",
+  "Updates are disabled.": "更新已停用。",
+  "FreeSky is a standalone fork running {version}. Upstream auto-updates are disabled.":
+    "FreeSky 是執行 {version} 的獨立分支。上游自動更新已停用。",
   "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.":
     "每天向 GitHub 詢問一次是否有新版本。GitHub 能看到你的 IP 位址，但看不到你說了什麼或做了什麼。",
   "Keep on": "保持開啟",
@@ -3019,7 +3037,7 @@ const traditionalChinese = {
     "已找到 Hyprland 工具。請只使用一台顯示器。",
   "X11 input via xdotool.": "透過 xdotool 在 X11 中輸入。",
   "Install grim to capture your display.": "請安裝 grim 以擷取螢幕畫面。",
-  "Drag to move Opensky": "拖曳以移動 Opensky",
+  "Drag to move FreeSky": "拖曳以移動 FreeSky",
   "Ask Opensky…": "問問 Opensky…",
   Command: "指令",
   Settings: "設定",
@@ -3049,10 +3067,10 @@ const traditionalChinese = {
   Listening: "正在聆聽",
   Working: "正在處理",
 
-  "Quit Opensky": "結束 Opensky",
-  "Opensky · Sharing screen and microphone": "Opensky · 正在分享螢幕與麥克風",
-  "Opensky · Listening": "Opensky · 正在聆聽",
-  "Opensky · Working": "Opensky · 正在處理",
+  "Quit FreeSky": "結束 FreeSky",
+  "FreeSky · Sharing screen and microphone": "FreeSky · 正在分享螢幕與麥克風",
+  "FreeSky · Listening": "FreeSky · 正在聆聽",
+  "FreeSky · Working": "FreeSky · 正在處理",
   "Listening…": "正在聆聽…",
 
   "Whisper didn’t recognize a command. Try again or type it.":
