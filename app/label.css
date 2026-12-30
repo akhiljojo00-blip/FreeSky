@@ -159,3 +159,81 @@
     transition: none;
   }
 }
+
+/* FreeSky Skydive annotation primitives: circle, arrow, callout & theme vars */
+.number,
+.mark span {
+  background: var(--overlay-accent, var(--color-accent));
+  box-shadow:
+    0 0 0 2px var(--overlay-stroke, var(--color-primary)),
+    0 5px 14px -3px var(--color-shadow);
+  color: var(--overlay-text, var(--color-text));
+}
+.box {
+  border-color: var(--overlay-accent, var(--color-accent));
+  box-shadow:
+    0 0 0 2px var(--overlay-stroke, var(--color-primary)),
+    0 0 24px var(--overlay-glow, var(--color-glow));
+}
+.circle svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+.circle .halo {
+  fill: none;
+  stroke: var(--overlay-stroke, var(--color-primary));
+  stroke-width: 7;
+}
+.circle .ring {
+  fill: none;
+  stroke: var(--overlay-accent, var(--color-accent));
+  stroke-width: 4;
+}
+.arrow svg {
+  display: block;
+  overflow: visible;
+}
+.arrow .shaft-halo {
+  stroke: var(--overlay-stroke, var(--color-primary));
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+.arrow .shaft {
+  stroke: var(--overlay-accent, var(--color-accent));
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+.arrow .head {
+  fill: var(--overlay-accent, var(--color-accent));
+  stroke: var(--overlay-stroke, var(--color-primary));
+  stroke-width: 1;
+}
+.callout-card {
+  background: var(--overlay-card-bg, var(--color-surface));
+  border: 2px solid var(--overlay-accent, var(--color-accent));
+  border-radius: var(--radius-tile);
+  box-shadow:
+    0 0 0 1px var(--overlay-stroke, var(--color-primary)),
+    0 8px 24px var(--color-shadow);
+  box-sizing: border-box;
+  color: var(--overlay-card-text, var(--color-text));
+  font-family: system-ui, sans-serif;
+  max-width: 280px;
+  padding: 10px 14px;
+}
+.callout-card strong {
+  color: var(--overlay-accent, var(--color-accent));
+  display: block;
+  font-size: var(--size-label);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+.callout-card p {
+  font-size: var(--size-label);
+  line-height: 1.35;
+  margin: 0;
+  overflow-wrap: anywhere;
+}

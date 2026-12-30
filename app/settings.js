@@ -612,6 +612,52 @@ const pages = {
         tr("Instructions"),
         tr("How Opensky should work with you"),
       ),
+      toggles(
+        tr("Guide Mode"),
+        tr("Show highlights and callouts without moving your mouse"),
+        !!prefs.guideMode,
+        attempt((on) => set("guideMode", on)),
+      ),
+      h(".lab", null, tr("Speed mode")),
+      choices(
+        tr("Speed mode"),
+        [
+          {
+            value: "default",
+            title: tr("Default"),
+            detail: tr("Balanced settle time and image clarity"),
+          },
+          {
+            value: "fastest",
+            title: tr("Fastest"),
+            detail: tr("Shorter delays for quick actions"),
+          },
+        ],
+        prefs.speedMode || "default",
+        attempt((mode) => set("speedMode", mode)),
+      ),
+      h(".lab", null, tr("Cursor speed")),
+      choices(
+        tr("Cursor speed"),
+        [
+          { value: "slow", title: tr("Slow"), detail: tr("Easy to follow") },
+          { value: "normal", title: tr("Normal"), detail: tr("Balanced") },
+          { value: "fast", title: tr("Fast"), detail: tr("Quick glides") },
+          { value: "instant", title: tr("Instant"), detail: tr("Jump right there") },
+        ],
+        prefs.cursorSpeed || "normal",
+        attempt((speed) => set("cursorSpeed", speed)),
+      ),
+      h(".lab", null, tr("Overlay color")),
+      choices(
+        tr("Overlay color"),
+        ["gold", "cyan", "emerald", "crimson", "white"].map((color) => ({
+          value: color,
+          title: color[0].toUpperCase() + color.slice(1),
+        })),
+        prefs.overlayColor || "cyan",
+        attempt((color) => set("overlayColor", color)),
+      ),
       prefs.screens?.length > 0 &&
         h(".lab", null, tr("Screen to share until you quit")),
       prefs.screens?.length > 0 &&

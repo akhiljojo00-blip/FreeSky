@@ -1,5 +1,6 @@
 const { languageCode } = require("./languages");
 const { pointerMode } = require("./input-guard");
+const { COLOR_NAMES, CURSOR_SPEEDS, SPEED_MODES } = require("./skydive");
 
 // Settings apply one at a time, as soon as someone changes them. Each has its
 // own check, so a window can't store anything else.
@@ -10,11 +11,15 @@ const options = {
   wake: flag,
   localVoice: flag,
   slow: flag,
+  guideMode: flag,
   shareControls: flag,
   oneWindow: flag,
   automaticUpdates: flag,
   reviewMode: (value) => ["matters", "all", "never"].includes(value),
   speed: (value) => ["", "priority", "ultrafast"].includes(value),
+  speedMode: (value) => SPEED_MODES.includes(value),
+  cursorSpeed: (value) => CURSOR_SPEEDS.includes(value),
+  overlayColor: (value) => COLOR_NAMES.includes(value),
   pointerMode: (value) => value === pointerMode(value),
   language: (value) =>
     typeof value === "string" && languageCode(value) === value,

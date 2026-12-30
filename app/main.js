@@ -197,6 +197,16 @@ const {
 const { typeLiterally } = require("./input-method");
 const { idleSince } = require("./idle");
 const { x11Idle } = require("./x11-idle");
+const {
+  overlayColor,
+  overlayTheme,
+  isGuideActionAllowed,
+  GUIDE_BLOCKED_MESSAGE,
+  speedMode,
+  cursorSpeed,
+  cursorTiming,
+  parseGuideCommand,
+} = require("./skydive");
 const { language, translate } = require("./i18n");
 // By default, each address of a server gets a quarter of a second to answer. On
 // a slow or busy line none of them makes it, and every download and request
@@ -1033,6 +1043,7 @@ function change(name, value) {
   write(next);
   if (name === "oneWindow" || name === "shareControls") request = undefined;
   if (name === "automaticUpdates") updates.schedule(value);
+  if (name === "overlayColor") applyOverlayTheme();
   if (name === "show") applyPresence();
   if (name === "wake" && value) allowWaiting();
   // These shape a session, so the next request starts a new one.
@@ -1088,6 +1099,10 @@ function settings() {
     // Only these desktops can name their buttons, and not every AI gets them.
     controlNames: !driver.hypr && !driver.gnome && sharesNames(connection),
     pointerMode: pointerMode(config.pointerMode),
+    guideMode: !!config.guideMode,
+    speedMode: speedMode(config.speedMode),
+    cursorSpeed: cursorSpeed(config.cursorSpeed),
+    overlayColor: overlayColor(config.overlayColor),
     speed: config.speed || "",
     shortcut,
     shortcutKeys: labels(shortcut),
@@ -2544,10 +2559,19 @@ function coverScreen() {
   // Between displays with another scale, Windows sizes a window for the old one.
   if (windows && multiple()) overlay.setBounds(bounds);
 }
+let appliedOverlayColor;
+function applyOverlayTheme(force = false) {
+  if (!overlay || overlay.isDestroyed()) return;
+  const color = overlayColor(config.overlayColor);
+  if (!force && (appliedOverlayColor === color || !config.overlayColor)) return;
+  appliedOverlayColor = color;
+  overlay.webContents.send("theme", overlayTheme(color));
+}
 function mark(s, center) {
   if (!overlay || overlay.isDestroyed()) return;
   redraw?.leave();
   coverScreen();
+  applyOverlayTheme();
   overlay.showInactive();
   if (windows && s.action === "label") {
     const bounds = monitorPixels(shared());
@@ -2573,10 +2597,17 @@ async function showPointer({ x, y }, point, bounds) {
   pointing = true;
   overlay.setContentProtection(true);
   unseen?.show();
+  applyOverlayTheme();
   overlay.showInactive();
-  const slow = !!config.slow;
-  sendMark({ action: "pointer", x, y, slow }, windows && point, bounds);
-  await delay(slow ? 720 : 220);
+  const timing = cursorTiming(config.cursorSpeed);
+  const slow = config.cursorSpeed === "slow" || !!config.slow;
+  const transitionMs = config.slow && !config.cursorSpeed ? 420 : timing.pointerTransitionMs;
+  sendMark(
+    { action: "pointer", x, y, slow, transitionMs },
+    windows && point,
+    bounds,
+  );
+  if (transitionMs > 0) await delay(transitionMs);
 }
 function tapPointer() {
   if (!pointing) return;
@@ -2849,6 +2880,11 @@ async function soundsClear(signal) {
 }
 async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
   checkCapture?.();
+  if (
+    config.guideMode &&
+    steps.some((step) => !isGuideActionAllowed(step.action))
+  )
+    throw Error(GUIDE_BLOCKED_MESSAGE);
   if (windowOnly.active) scopedBatch(steps);
   if (typedDuringVoice()) guard.concurrent = true;
   disarm();
@@ -3170,8 +3206,32 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
       if (guard.unverified) break;
       continue;
     }
-    if (["label", "box", "line"].includes(a)) {
+    if (["label", "box", "line", "circle", "arrow", "callout"].includes(a)) {
       mark(s);
+      continue;
+    }
+    if (a === "guide_mode") {
+      change("guideMode", s.text === "on");
+      result = tr(
+        s.text === "on"
+          ? "Guide Mode is on — real input is blocked"
+          : "Guide Mode is off",
+      );
+      continue;
+    }
+    if (a === "overlay_color") {
+      change("overlayColor", s.text);
+      result = tr("Overlay color set to {color}", { color: s.text });
+      continue;
+    }
+    if (a === "cursor_speed") {
+      change("cursorSpeed", s.text);
+      result = tr("Cursor speed set to {speed}", { speed: s.text });
+      continue;
+    }
+    if (a === "speed_mode") {
+      change("speedMode", s.text);
+      result = tr("Speed mode set to {mode}", { mode: s.text });
       continue;
     }
     if (a === "copy_region") {
@@ -3270,7 +3330,9 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
           at,
           before.verify ?? check,
           send,
-          windows && a === "scroll" ? wheelRest : undefined,
+          windows && a === "scroll"
+            ? wheelRest
+            : cursorTiming(config.cursorSpeed).restMs,
         );
         arrived = true;
       } else {
@@ -4418,6 +4480,8 @@ async function run(input, command, scroll) {
   }
   if (browserCommand(input))
     return end("note", tr("Type browser commands in the bar."));
+  const guideIntent = parseGuideCommand(input);
+  if (guideIntent?.continue && !config.guideMode) change("guideMode", true);
   acted = false;
   working = heard = true;
   if (command === undefined) numbers.clear();

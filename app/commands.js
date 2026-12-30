@@ -6,6 +6,11 @@ const {
 } = require("./languages");
 const { shortcut } = require("./shortcuts");
 const { windowsApps } = require("./windows-apps");
+const {
+  parseColorCommand,
+  parseGuideCommand,
+  parseSpeedCommand,
+} = require("./skydive");
 const folders = ["desktop", "downloads", "documents", "pictures", "videos"];
 const programs = {
   calendar: ["Calendar", "outlookcal:"],
@@ -162,6 +167,17 @@ function local(input, language, platform = process.platform) {
   if (typed && typed[1].trim()) return { action: "type", text: typed[1] };
   const label = /^label ([\s\S]+)$/i.exec(input.trim());
   if (label) return { action: "label", text: label[1], x: 500, y: 400 };
+  const colorCmd = parseColorCommand(input);
+  if (colorCmd) return { action: "overlay_color", text: colorCmd.color };
+  const speedCmd = parseSpeedCommand(input);
+  if (speedCmd)
+    return {
+      action: speedCmd.kind === "cursorSpeed" ? "cursor_speed" : "speed_mode",
+      text: speedCmd.value,
+    };
+  const guideCmd = parseGuideCommand(input);
+  if (guideCmd && !guideCmd.continue)
+    return { action: "guide_mode", text: guideCmd.enabled ? "on" : "off" };
   if (chineseCommands(language)) {
     if (
       /^(?:打开|打開|开启|開啟) *(?:Google +)?Chrome[。！.!]?$/i.test(
@@ -301,6 +317,13 @@ const actions = [
   "label",
   "box",
   "line",
+  "circle",
+  "arrow",
+  "callout",
+  "guide_mode",
+  "overlay_color",
+  "cursor_speed",
+  "speed_mode",
   "copy_region",
   "record",
   "wait",
@@ -520,6 +543,15 @@ function validate(steps) {
         "Invalid text",
         "open, type, press and label need text, up to 5000 characters.",
       );
+    if (
+      a === "callout" &&
+      (typeof s.text !== "string" || !s.text.trim()) &&
+      (typeof s.title !== "string" || !s.title.trim())
+    )
+      throw new InvalidPlan(
+        "Invalid text",
+        "callout needs title or text, up to 5000 characters.",
+      );
     if (a === "open") {
       const name = appName(s.text);
       if (!appNames.includes(name))
@@ -545,7 +577,7 @@ function validate(steps) {
         "Give seconds as a whole number.",
       );
     if (
-      ["move", "label", "line", "box", "copy_region"].includes(a) ||
+      ["move", "label", "line", "box", "circle", "arrow", "callout", "copy_region"].includes(a) ||
       x != null ||
       y != null
     ) {
@@ -553,7 +585,7 @@ function validate(steps) {
         throw new InvalidPosition("Invalid position");
     }
     if (
-      ["box", "line", "copy_region"].includes(a) &&
+      ["box", "line", "circle", "copy_region"].includes(a) &&
       (![w, h].every((n) => Number.isFinite(n) && n > 0) ||
         x + w > 1000 ||
         y + h > 1000)
@@ -565,6 +597,19 @@ function validate(steps) {
         "Give x, y, w and h from 0 to 1000, with w and h above 0 and the whole region inside the image.",
       );
     }
+    if (
+      a === "arrow" &&
+      (![w, h].every((n) => Number.isFinite(n)) ||
+        (w === 0 && h === 0) ||
+        x + w < 0 ||
+        x + w > 1000 ||
+        y + h < 0 ||
+        y + h > 1000)
+    )
+      throw new InvalidPlan(
+        "Invalid region",
+        "Give x, y, w and h with the arrow endpoint inside 0 to 1000.",
+      );
   }
   return steps;
 }
