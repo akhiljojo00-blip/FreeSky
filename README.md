@@ -17,11 +17,11 @@ Built by **[Akhil Jojo](https://github.com/akhiljojo00-blip)** · Bring your own
 
 ## Why FreeSky Exists
 
-Most AI computer-use tools fall into one of two buckets:
-1. **Closed cloud desktop assistants** like **ChatGPT Skydive** — fast and polished, but expensive ($100–$500/mo tiers), cloud-only, and closed-source.
-2. **Browser-only automation tools** like **Skyvern**, **Browser Use**, and **Stagehand** — great inside Chromium tabs, but their world stops at the edge of the browser window.
+Most desktop AI assistants force a trade-off:
+1. **Closed cloud desktop assistants** like **ChatGPT Skydive** — fast and polished, but expensive (~$100–$500/mo tiers), cloud-only, and closed-source.
+2. **Earlier DIY automation apps** like **Freefall** — capable starting points, but lacking live streaming voice + screen control, rich click-through teaching overlays, and smooth mid-task steering.
 
-**FreeSky** bridges the gap: a **free, MIT-licensed, full-desktop Windows assistant** that combines real-time voice + screen streaming (**Gemini 4 Live**), click-through overlay teaching (**Guide Mode**), local/BYOK flexibility, and strict Windows safety guards that protect your passwords, tabs, and wallet.
+**FreeSky** bridges the gap: a **free, MIT-licensed, full-desktop Windows assistant** combining real-time voice + screen streaming (**Gemini 4 Live**), click-through overlay teaching (**Guide Mode**), local/BYOK flexibility, and strict Windows safety guards that protect your passwords, tabs, and wallet.
 
 > **Upstream attribution:** FreeSky is a standalone, isolated fork of **[Opensky](https://github.com/saadkamal/opensky)** (`Copyright (c) 2026 Saad Kamal and Opensky contributors`, **MIT License**). Upstream auto-update polling is disabled (`build.publish: []`, `app/updates.js` isolated).
 > *Note: `vendor/controls/win-x64/opensky-controls.exe` currently retains upstream file metadata until rebuilt for FreeSky.*
@@ -46,47 +46,42 @@ Most AI computer-use tools fall into one of two buckets:
 
 ## Detailed Comparison Report
 
-> **Important distinction:** **ChatGPT Skydive** (OpenAI's live desktop control product) and **Skyvern** (an open-source/cloud browser automation platform) solve different problems. FreeSky is compared against **both** plus the main open-source alternatives below.
+### 1. FreeSky vs. ChatGPT Skydive vs. Freefall vs. OPEN_VISION
 
-### 1. FreeSky vs. ChatGPT Skydive vs. Skyvern vs. Alternatives
+| Feature / Axis | **FreeSky** *(This Repo)* | **ChatGPT Skydive** | **Freefall** *(Earlier Build)* | **OPEN_VISION** *(Sister Project)* |
+|---|---|---|---|---|
+| **Core Purpose** | Live desktop control + visual teaching overlay | Silent/fast live desktop control | Earlier Windows GUI automation app | Conversational voice assistant + gestures |
+| **Stack & Platform** | Electron (Windows-first) | macOS & Windows (closed app) | Python / PyQt6 (Windows) | Python 3.13 / PyQt6 (Windows) |
+| **License & Source** | **MIT** (Open Source) | Proprietary (Closed) | Personal / Custom | CC BY-NC 4.0 |
+| **Cost** | **$0** (BYOK / free tier / Ollama) | ~$100–$500/mo tiers | $0 (BYOK) | **$0** (BYOK / Ollama) |
+| **Live Voice + Screen Streaming** | Yes (**Gemini 4 Live**) | Yes (`GPT-6.1 Terra`) | Turn-based / limited live feel | Yes (Gemini Live) |
+| **Overlay / Guide Mode** | Circles, arrows, callouts, colors + input-blocking Guide Mode | Circles, drawings, colors + Guide Mode | Minimal / no full teaching overlay | Target highlight overlay |
+| **Mid-Task Voice + Text Steering** | Yes (`steer` IPC preserves voice) | Yes | Limited | Yes |
+| **Speed Modes & Cursor Control** | `default`/`fastest` + 4 cursor presets | `Default`/`Fastest` + mouse speed | Basic | Instant Tier 1 local routing |
+| **Offline / Local Models** | Yes (**Ollama** + local Whisper) | No (cloud-only) | Limited | Yes (Ollama hook) |
+| **Password-Field Screenshot Block** | **Yes** (hard pre-capture block) | General safeguards | Basic | Yes |
+| **Click/Key-Only Pay/Delete Approval** | **Yes** (blocks spoken `"Allow"`) | Review pause | Basic | Confirmation guard |
+| **Existing-Chrome Reuse & Tab Isolation** | **Yes** | General browser control | Basic | Yes |
 
-| Feature / Axis | **FreeSky** *(This Repo)* | **ChatGPT Skydive** | **Skyvern** | **Browser Use** | **Stagehand** *(Browserbase)* | **Nanobrowser** | **OPEN_VISION** *(Sister Project)* |
-|---|---|---|---|---|---|---|---|
-| **Surface It Controls** | Full Windows desktop + browser | Full desktop (macOS & Windows) | Browser tab only (CDP) | Browser tab only (CDP) | Browser tab only (SDK) | Browser tab only (Chrome ext.) | Full Windows desktop + voice + gestures |
-| **Core Purpose** | Live control + visual teaching overlay | Silent/fast live desktop control | No-code web workflow automation | Python library for web agents | TypeScript SDK for web agents | Local self-hosted Chrome agent | Everyday conversational voice assistant |
-| **License & Source** | **MIT** (Open Source) | Proprietary (Closed) | AGPL-3.0 + Paid Cloud | MIT (Open Source) | Open Source SDK | Open Source Extension | CC BY-NC 4.0 |
-| **Cost** | **$0** (BYOK / free tier / Ollama) | ~$100–$500/mo tiers | Free self-host; cloud paid | Free library (+ LLM costs) | Free SDK (+ LLM/cloud costs) | Free (+ LLM costs) | **$0** (BYOK / Ollama) |
-| **Live Voice + Screen Streaming** | Yes (**Gemini 4 Live**) | Yes (`GPT-6.1 Terra`) | No | No | No | No | Yes (Gemini Live) |
-| **Overlay / Guide Mode** | Circles, arrows, callouts, colors + input-blocking Guide Mode | Circles, drawings, colors + Guide Mode | No | No | No | No | Target highlight overlay |
-| **Mid-Task Voice + Text Steering** | Yes (`steer` IPC preserves voice) | Yes | No (batch/step flows) | Limited (code-driven) | Limited (code-driven) | No | Yes |
-| **Offline / Local LLM** | Yes (**Ollama** + local Whisper) | No (cloud-only) | BYO LLM (no desktop layer) | BYO LLM | BYO LLM | BYO LLM | Yes (Ollama hook) |
-| **Password-Field Screenshot Block** | **Yes** (hard pre-capture block) | Limited / general safeguards | N/A (workflow creds) | N/A | N/A | N/A | Yes |
-| **Click/Key-Only Pay/Delete Approval** | **Yes** (blocks spoken `"Allow"`) | Review pause (no voice-spoof lock) | N/A | Manual in code | Manual in code | N/A | Confirmation guard |
-| **Existing-Chrome Reuse & Tab Isolation** | **Yes** | General browser control | Isolated CDP session | Isolated CDP / remote | Isolated cloud browser | Runs in active Chrome | Yes |
+### 2. Why FreeSky Is a Huge Upgrade
 
-### 2. Where FreeSky Wins vs. Where Others Win
-
-#### **FreeSky vs. ChatGPT Skydive**
-- **Where FreeSky is better:** Price ($0 software vs. high monthly subscription), full MIT customizability, local/Ollama privacy option, and **stricter Windows-specific safety guards** (pre-capture password blocking, click/key-only approval for `pay`/`delete`, existing-Chrome reuse, and single-tab-close isolation).
-- **Where Skydive still leads:** Tighter raw end-to-end latency on complex multi-step visual tasks thanks to custom proprietary continuous video/audio inference.
-
-#### **FreeSky vs. Skyvern & Browser Agents (`Browser Use`, `Stagehand`, `Nanobrowser`)**
-- **Where FreeSky is better:** Browser agents stop at the Chromium tab boundary—they typically can't open Windows apps, move between Excel and a file picker, draw click-through teaching guides across your OS, or respond to live voice mid-task. FreeSky controls the **entire desktop**, includes **Guide Mode**, and uses a permissive **MIT license** (versus Skyvern's AGPL-3.0).
-- **Where Skyvern / Browser Use / Stagehand lead:** Headless/cloud batch scraping, repeatable server-side CI web workflows, and running dozens of parallel browser sessions without a physical desktop screen.
+- **Compared to ChatGPT Skydive:** FreeSky gives you nearly the same live desktop control and overlay teaching UX at **$0 software cost** (instead of ~$100–$500/mo), adds **full MIT customizability** and **local/Ollama support**, and enforces **stricter Windows-specific safety guards** (pre-capture password blocking, click/key-only approval for `pay`/`delete`, existing-Chrome reuse, and single-tab-close isolation). Skydive still has a slight edge in raw end-to-end latency on complex multi-step visual tasks because of OpenAI's closed continuous video/audio inference.
+- **Compared to Freefall:** FreeSky is a generational jump in responsiveness, UI polish, and real-time UX—replacing a rougher turn-based GUI workflow with **Gemini 4 Live** streaming, adaptive frame-delta capture, smooth click-through annotations, Guide Mode, and mid-task steering.
+- **Compared to OPEN_VISION:** Different roles by design. **OPEN_VISION** is the better everyday *conversational voice assistant* (talks back naturally + AirControl gestures + 121 instant local commands), while **FreeSky** is the better *visual desktop pilot and teacher*.
 
 ### 3. Scorecard (Out of 10)
 
 > *Estimates based on feature coverage, architecture, cost, and safety posture as of December 2026.*
 
-| Category | **FreeSky** | **ChatGPT Skydive** | **Skyvern** | **OPEN_VISION** |
+| Category | **FreeSky** | **ChatGPT Skydive** | **Freefall** | **OPEN_VISION** |
 |---|---|---|---|---|
-| **Full Desktop Reach** | **9.5 / 10** | **9.5 / 10** | 3.0 / 10 *(browser only)* | **9.0 / 10** |
-| **Live Voice + Overlay / Guide UX** | **9.0 / 10** | **9.5 / 10** | 2.0 / 10 | 7.0 / 10 |
-| **Raw Reaction Speed** | 8.5 / 10 | **9.5 / 10** | 7.0 / 10 | 7.5 / 10 |
+| **Full Desktop Reach** | **9.5 / 10** | **9.5 / 10** | 7.5 / 10 | **9.0 / 10** |
+| **Live Voice + Overlay / Guide UX** | **9.0 / 10** | **9.5 / 10** | 5.0 / 10 | 7.0 / 10 |
+| **Raw Reaction Speed** | 8.5 / 10 | **9.5 / 10** | 6.0 / 10 | 7.5 / 10 |
 | **Windows Safety & Tab/Focus Precision** | **9.5 / 10** | 7.5 / 10 | 6.5 / 10 | **9.0 / 10** |
-| **Headless Web Scraping / Batch Flows** | 4.5 / 10 | 5.5 / 10 | **9.5 / 10** | 4.0 / 10 |
+| **Conversational Voice Assistant Feel** | 7.5 / 10 | 6.5 / 10 | 6.0 / 10 | **9.0 / 10** |
 | **Value, Privacy & Customizability** | **9.5 / 10** | 5.0 / 10 | 8.0 / 10 | **9.5 / 10** |
-| **Overall (Interactive Desktop Use)** | **8.9 / 10** | **8.4 / 10** | **5.5 / 10** | **8.3 / 10** |
+| **Overall** | **8.9 / 10** | **8.4 / 10** | **6.5 / 10** | **8.3 / 10** |
 
 ---
 
